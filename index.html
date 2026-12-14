@@ -560,10 +560,10 @@ async function sendChecklist() {
 
   let y = 20;
 
-  function writeLine(text, size = 10, indent = 15) {
+  // Text ins PDF schreiben
+  function writeLine(text, size = 10, indent = 15, font = "normal") {
 
-    pdf.setFont("helvetica", "normal");
-
+    pdf.setFont("helvetica", font);
     pdf.setFontSize(size);
 
     const lines = pdf.splitTextToSize(
@@ -589,14 +589,14 @@ async function sendChecklist() {
 
   }
 
-  // Titel
-  pdf.setFont("helvetica", "bold");
+  // ------------------------------------------------
+  // TITEL UND ANGABEN
+  // ------------------------------------------------
 
-  writeLine("MATERIALKONTROLLE", 18);
+  writeLine("MATERIALKONTROLLE", 18, 15, "bold");
 
   y += 3;
 
-  // Angaben
   writeLine("Fahrzeug: " + vehicle);
   writeLine("Mitarbeiter: " + employee);
 
@@ -606,7 +606,17 @@ async function sendChecklist() {
 
   y += 5;
 
-  // Materialliste
+  // ------------------------------------------------
+  // FEHLENDE UND DEFEKTE MATERIALIEN SAMMELN
+  // ------------------------------------------------
+
+  const missingItems = [];
+  const defectiveItems = [];
+
+  // ------------------------------------------------
+  // VOLLSTÄNDIGE MATERIALLISTE
+  // ------------------------------------------------
+
   checklistData.forEach((section, s) => {
 
     if (y > 265) {
@@ -617,16 +627,14 @@ async function sendChecklist() {
 
     }
 
-    pdf.setFont("helvetica", "bold");
-
-    writeLine(section.section, 13);
-
-    pdf.setFont("helvetica", "normal");
+    writeLine(section.section, 13, 15, "bold");
 
     section.items.forEach((item, i) => {
 
+      const status = getStatus(s, i);
+
       writeLine(
-        item[0] + " – " + getStatus(s, i),
+        item[0] + " – " + status,
         10,
         18
       );
@@ -641,20 +649,145 @@ async function sendChecklist() {
 
       }
 
+      // Fehlende Positionen sammeln
+      if (status === "Fehlt") {
+
+        missingItems.push({
+          name: item[0],
+          location: item[1],
+          section: section.section
+        });
+
+      }
+
+      // Defekte Positionen sammeln
+      if (status === "Defekt") {
+
+        defectiveItems.push({
+          name: item[0],
+          location: item[1],
+          section: section.section
+        });
+
+      }
+
     });
 
     y += 4;
 
   });
 
-  // Bemerkungen
-  y += 2;
+  // ------------------------------------------------
+  // EXTRA-RUBRIK: FEHLENDES MATERIAL
+  // ------------------------------------------------
 
-  pdf.setFont("helvetica", "bold");
+  pdf.addPage();
 
-  writeLine("Bemerkungen", 12);
+  y = 20;
 
-  pdf.setFont("helvetica", "normal");
+  writeLine("ZUSAMMENFASSUNG", 16, 15, "bold");
+
+  y += 5;
+
+  writeLine(
+    "FEHLENDES MATERIAL (" + missingItems.length + ")",
+    13,
+    15,
+    "bold"
+  );
+
+  if (missingItems.length === 0) {
+
+    writeLine("Keine Einträge.", 10, 18);
+
+  } else {
+
+    missingItems.forEach((item, index) => {
+
+      writeLine(
+        (index + 1) + ". " + item.name,
+        10,
+        18
+      );
+
+      writeLine(
+        "Kategorie: " + item.section,
+        9,
+        23
+      );
+
+      if (item.location) {
+
+        writeLine(
+          "Standort: " + item.location,
+          9,
+          23
+        );
+
+      }
+
+      y += 2;
+
+    });
+
+  }
+
+  // ------------------------------------------------
+  // EXTRA-RUBRIK: DEFEKTES MATERIAL
+  // ------------------------------------------------
+
+  y += 6;
+
+  writeLine(
+    "DEFEKTES MATERIAL (" + defectiveItems.length + ")",
+    13,
+    15,
+    "bold"
+  );
+
+  if (defectiveItems.length === 0) {
+
+    writeLine("Keine Einträge.", 10, 18);
+
+  } else {
+
+    defectiveItems.forEach((item, index) => {
+
+      writeLine(
+        (index + 1) + ". " + item.name,
+        10,
+        18
+      );
+
+      writeLine(
+        "Kategorie: " + item.section,
+        9,
+        23
+      );
+
+      if (item.location) {
+
+        writeLine(
+          "Standort: " + item.location,
+          9,
+          23
+        );
+
+      }
+
+      y += 2;
+
+    });
+
+  }
+
+  // ------------------------------------------------
+  // BEMERKUNGEN
+  // ------------------------------------------------
+
+  y += 6;
+
+  writeLine("BEMERKUNGEN", 12, 15, "bold");
 
   const remarks =
     document.getElementById("remarks").value.trim();
@@ -665,7 +798,10 @@ async function sendChecklist() {
     15
   );
 
-  // PDF-Datei erstellen
+  // ------------------------------------------------
+  // PDF-DATEI ERSTELLEN
+  // ------------------------------------------------
+
   const blob = pdf.output("blob");
 
   const filename =
@@ -677,7 +813,10 @@ async function sendChecklist() {
     type: "application/pdf"
   });
 
-  // E-Mail vorbereiten
+  // ------------------------------------------------
+  // E-MAIL VORBEREITEN
+  // ------------------------------------------------
+
   const subject =
     "Materialkontrolle – " + vehicle;
 
@@ -688,7 +827,10 @@ async function sendChecklist() {
     "Fahrzeug: " + vehicle + "\n\n" +
     "Freundliche Grüsse";
 
-  // iPhone Teilen-Funktion
+  // ------------------------------------------------
+  // IPHONE TEILEN-FUNKTION
+  // ------------------------------------------------
+
   if (
     navigator.share &&
     navigator.canShare &&
