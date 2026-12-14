@@ -8,10 +8,11 @@
 <title>Materialkontrolle Fahrzeuge</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -30,7 +31,10 @@ body {
   box-shadow: 0 2px 12px #00000012;
 }
 
-h1 { font-size: 24px; margin-top: 0; }
+h1 {
+  font-size: 24px;
+  margin-top: 0;
+}
 
 h2 {
   font-size: 18px;
@@ -46,7 +50,9 @@ label.field {
   margin: 18px 0 6px;
 }
 
-select, textarea, input {
+select,
+textarea,
+input {
   width: 100%;
   padding: 13px;
   font-size: 16px;
@@ -106,9 +112,13 @@ button {
   cursor: pointer;
 }
 
-button.secondary { background: #596775; }
+button.secondary {
+  background: #596775;
+}
 
-.hidden { display: none; }
+.hidden {
+  display: none;
+}
 
 .notice {
   padding: 12px;
@@ -124,61 +134,19 @@ button.secondary { background: #596775; }
   font-size: 14px;
   margin-top: 12px;
 }
-
-#importStatus {
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
-.file-label {
-  display: block;
-  margin-top: 12px;
-  font-weight: bold;
-}
-
-.small {
-  color: #596775;
-  font-size: 13px;
-}
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <h1>Materialkontrolle</h1>
 
-<div class="notice">
-  <strong>Materialliste verwalten</strong>
-
-  <p>
-    Hier kannst du eine neue Excel-Materialliste importieren.
-    Sie ersetzt nach deiner Bestätigung die bisherige Liste.
-  </p>
-
-  <label class="file-label" for="excelFile">
-    Excel-Datei auswählen
-  </label>
-
-  <input
-    type="file"
-    id="excelFile"
-    accept=".xlsx,.xls"
-    onchange="importExcel(event)"
-  >
-
-  <p class="small">
-    Unterstützt werden unverschlüsselte Excel-Dateien
-    mit Kategorie in Spalte A, Material in Spalte B
-    und Standort in Spalte C.
-  </p>
-
-  <p id="importStatus"></p>
-</div>
-
 <div id="start">
 
   <label class="field" for="employee">Mitarbeiter</label>
+
   <select id="employee">
     <option value="">Bitte auswählen</option>
     <option>Wüest Marco</option>
@@ -186,6 +154,7 @@ button.secondary { background: #596775; }
   </select>
 
   <label class="field" for="vehicle">Fahrzeug</label>
+
   <select id="vehicle">
     <option value="">Bitte auswählen</option>
     <option>Pil 231</option>
@@ -207,7 +176,9 @@ button.secondary { background: #596775; }
 
   <div class="counter" id="counter"></div>
 
-  <label class="field" for="remarks">Bemerkungen</label>
+  <label class="field" for="remarks">
+    Bemerkungen
+  </label>
 
   <textarea
     id="remarks"
@@ -224,47 +195,67 @@ button.secondary { background: #596775; }
   </button>
 
 </div>
+
 </div>
 
 <script>
 
+// --------------------------------------------------
+// E-MAIL-EMPFÄNGER
+// --------------------------------------------------
+
 const recipient = "wueest.marc@bluewin.ch";
 
-const STORAGE_KEY = "fahrzeugMaterialliste_v1";
-
 // --------------------------------------------------
-// STANDARD-MATERIALLISTE
+// MATERIALLISTE
 // --------------------------------------------------
 
-let checklistData = [
+const checklistData = [
 
 {
   section: "1. Waffen",
   items: [
-    ["2x MP mit zwei Magazinen",
-     "Hinter der Rückenlehne, Rückbank"]
+    [
+      "2x MP mit zwei Magazinen",
+      "hinter der Rückenlehne, Rückbank"
+    ]
   ]
 },
 
 {
   section: "2. Signalisationsmaterial",
   items: [
-    ["6x Triopan (4x Unfall/Polizei / 2x Geschwindigkeit 60/80)", ""],
-    ["4x Blinklampen", "Rechts der Hundebox, am Trenngitter"],
-    ["4x Verkehrsleitkegel", "Kopfüber in der entsprechenden Halterung"],
-    ['1x Rolle Trassierband "Polizei"', "Im Fach oberhalb der Nagelgurten"]
+    [
+      "6x Triopan (4x Unfall/Polizei / 2x Geschwindigkeit 60/80)",
+      ""
+    ],
+    [
+      "4x Blinklampen",
+      "rechts der Hundebox, am Trenngitter"
+    ],
+    [
+      "4x Verkehrsleitkegel",
+      "kopfüber in der entsprechenden Halterung"
+    ],
+    [
+      '1x Rolle Trassierband "Polizei"',
+      "Im Fach oberhalb der Nagelgurten"
+    ]
   ]
 },
 
 {
   section: "3. Unfallmaterial",
   items: [
-    ["1x Messrad", "Bei C-Säule rechts"],
+    ["1x Messrad", "bei C-Säule rechts"],
     ["1x Doppelmeter", "Schubladenstock"],
     ["1x Unfallkreide weiss", "Schubladenstock"],
-    ["1x Spraydosen (1x weiss)", "Zwischen Blinklampen"],
-    ["1x Oelbinder", "Links neben dem Schubladenstock"],
-    ["1x Wasserwaage", "Hinter der Rückenlehne, Rückbank, Beifahrerseite"],
+    ["1x Spraydosen (1x weiss)", "zwischen Blinklampen"],
+    ["1x Oelbinder", "links neben dem Schubladenstock"],
+    [
+      "1x Wasserwaage",
+      "hinter der Rückenlehne, Rückbank, Beifahrerseite"
+    ],
     ["1x Mikrospurenset", "Schubladenstock"]
   ]
 },
@@ -272,29 +263,50 @@ let checklistData = [
 {
   section: "4. Erste Hilfe",
   items: [
-    ["1x SOS Box", "Hinter Schubladenstock"],
-    ["Ambubeutel inkl. Taschenbeatmungsmaske", "Zwischen Blinklampen"]
+    ["1x SOS Box", "hinter Schubladenstock"],
+    [
+      "Ambubeutel inkl. Taschenbeatmungsmaske",
+      "zwischen Blinklampen"
+    ]
   ]
 },
 
 {
   section: "5. Schutzausrüstung",
   items: [
-    ["EMTG Material", "In Hundebox (Funktion Taschenlampen prüfen)"]
+    [
+      "EMTG Material",
+      "in Hundebox (Funktion Taschenlampen prüfen)"
+    ]
   ]
 },
 
 {
   section: "6. Ausrückungstasche",
   items: [
-    ['Unterlagen "Intervention im häuslichen Bereich"', "Schubladenstock"],
-    ['Unterlagen "Antrags- und Offizialformular"', "Schubladenstock"],
+    [
+      'Unterlagen "Intervention im häuslichen Bereich"',
+      "Schubladenstock"
+    ],
+    [
+      'Unterlagen "Antrags- und Offizialformular"',
+      "Schubladenstock"
+    ],
     ['Unterlagen "AgP" Formular', "Schubladenstock"],
     ['Unterlagen "AgT" Formular', "Schubladenstock"],
     ["Mikrospurenblatt", "Schubladenstock"],
-    ['Polizeiliche Einvernahme "Beschuldigte Person"', "Schubladenstock"],
-    ['Polizeiliche Einvernahme "Auskunftsperson"', "Schubladenstock"],
-    ['Polizeiliche Einvernahme "Jugendliche"', "Schubladenstock"],
+    [
+      'Polizeiliche Einvernahme "Beschuldigte Person"',
+      "Schubladenstock"
+    ],
+    [
+      'Polizeiliche Einvernahme "Auskunftsperson"',
+      "Schubladenstock"
+    ],
+    [
+      'Polizeiliche Einvernahme "Jugendliche"',
+      "Schubladenstock"
+    ],
     ["Abklärung finanzielle Verhältnisse", "Schubladenstock"],
     ["Beiblatt mündliche Rechtsbelehrung", "Schubladenstock"],
     ["EUP", "Handschuhfach"],
@@ -307,15 +319,21 @@ let checklistData = [
 {
   section: "7. Fotomaterial",
   items: [
-    ["1x Fotoapparat mit Akku", "Vor dem Schubladenstock (Akkustand prüfen)"],
-    ["1x Stativ", "Auf der Hundebox"]
+    [
+      "1x Fotoapparat mit Akku",
+      "vor dem Schubladenstock (Akkustand prüfen)"
+    ],
+    ["1x Stativ", "auf der Hundebox"]
   ]
 },
 
 {
   section: "8. Einsatzunterlagen",
   items: [
-    ["1x Ordner blau Kartenmaterial", "Rückenlehne Fahrerseite"]
+    [
+      "1x Ordner blau Kartenmaterial",
+      "Rückenlehne Fahrerseite"
+    ]
   ]
 },
 
@@ -323,251 +341,70 @@ let checklistData = [
   section: "9. Sonstiges Material",
   items: [
     ["1x Fernglas", "Rückenlehne Beifahrer"],
-    ["1x Feuerlöscher", "Links neben dem Schubladenstock"],
+    ["1x Feuerlöscher", "links neben dem Schubladenstock"],
     ["1x Abschleppseil", "Fach oberhalb Nagelgurten"],
     ["1x Überbrückungskabel", "Fach oberhalb Nagelgurten"],
     ["1x Kiste Nagelgurte", ""],
-    ["1x Besen", "Auf Hundebox"],
-    ["1x Hundechip Lesegerät inkl. Ersatzbatterie", "Schubladenstock"],
-    ["1x EDOS 99 (Strahlenmessgerät)", "Aufgehängt Gitter"],
+    ["1x Besen", "auf Hundebox"],
+    [
+      "1x Hundechip Lesegerät inkl. Ersatzbatterie",
+      "Schubladenstock"
+    ],
+    ["1x EDOS 99 (Strahlenmessgerät)", "aufgehängt Gitter"],
     ["1x Atemluftmessgerät", "Handschuhfach"],
     ["1x Paar Fussfesseln", "Fach Türe Beifahrer"],
     ["4x DrugWipe Test", "Schubladenstock"],
-    ["2x Wasserflaschen UWE", "Zwischen Blinklampen"],
-    ["1x Schreibbrett", "Zwischen Beifahrersitz und Mittelkonsole"],
+    ["2x Wasserflaschen UWE", "zwischen Blinkelampen"],
+    [
+      "1x Schreibbrett",
+      "zwischen Beifahrersitz und Mittelkonsole"
+    ],
     ["1x Sitzüberzüge Spurenschutz", "Schubladenstock"],
     ["2x Leuchtkegel für Stablampen", "Mittelkonsole hinten"],
     ["1x Schüfeli", "C-Säule rechts"],
     ["1x Profilmessgerät", "Schubladenstock"],
     ["1x Rolle Abfallsäcke", "Fach oberhalb Nagelgurten"],
-    ["1x Tasche mit Wolldecke", "Hinter der Rückenlehne des Hinterbanks, links"],
+    [
+      "1x Tasche mit Wolldecke",
+      "hinter der Rückenlehne des Hinterbanks, links"
+    ],
     ["Röhrchen zu Atemluftgerät", "Mittelkonsole hinten"],
-    ["1x Pack Gummihandschuhe", "Im Minigripp, welches in den Verkehrsleitkegeln ist"],
-    ["Effektentaschen", "Rechts des Schubladenstockes"],
-    ["Couvert", "Rechts des Schubladenstockes"],
+    [
+      "1x Pack Gummihandschuhe",
+      "im Minigripp, welches in den Verkehrsleitkegeln ist"
+    ],
+    ["Effektentaschen", "rechts des Schubladenstockes"],
+    ["Couvert", "rechts des Schubladenstockes"],
     ["1x Löschdecke", "Mittelkonsole hinten"],
-    ["1x Rollmeter", "Rechts unten bei D-Säule"],
+    ["1x Rollmeter", "rechts unten bei D-Säule"],
     ["Desinfektionsflaschen", "Fahrer- und Beifahrertüre"],
     ["Handschuhe für Hochvoltfahrzeuge", "Rückenlehne Beifahrer"],
     ["Pfefferspray gross", "Mittelkonsole hinten"],
     ["Pocket Mask", "Handschuhfach"]
+  ]
+},
+
+{
+  section: "10. Reinigung",
+  items: [
+    ["Aussenreinigung", ""],
+    ["Innenreinigung", ""],
+    ["Fenster gereinigt", ""]
   ]
 }
 
 ];
 
 // --------------------------------------------------
-// GESPEICHERTE MATERIALLISTE LADEN
-// --------------------------------------------------
-
-try {
-  const savedList = localStorage.getItem(STORAGE_KEY);
-
-  if (savedList) {
-    const parsed = JSON.parse(savedList);
-
-    if (
-      Array.isArray(parsed) &&
-      parsed.length > 0 &&
-      parsed.every(section =>
-        section &&
-        typeof section.section === "string" &&
-        Array.isArray(section.items) &&
-        section.items.every(item =>
-          Array.isArray(item) &&
-          typeof item[0] === "string" &&
-          typeof item[1] === "string"
-        )
-      )
-    ) {
-      checklistData = parsed;
-    }
-  }
-
-} catch (error) {
-  console.error("Gespeicherte Materialliste konnte nicht geladen werden.", error);
-}
-
-// --------------------------------------------------
-// EXCEL-IMPORT
-// --------------------------------------------------
-
-async function importExcel(event) {
-
-  const file = event.target.files[0];
-  const status = document.getElementById("importStatus");
-
-  if (!file) return;
-
-  status.textContent = "Excel-Datei wird eingelesen ...";
-
-  try {
-
-    if (!window.XLSX) {
-      throw new Error(
-        "Excel-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen."
-      );
-    }
-
-    const buffer = await file.arrayBuffer();
-
-    const workbook = XLSX.read(buffer, {
-      type: "array"
-    });
-
-    if (!workbook.SheetNames.length) {
-      throw new Error("Die Excel-Datei enthält kein Tabellenblatt.");
-    }
-
-    const sheet = workbook.Sheets[workbook.SheetNames[0]];
-
-    const rows = XLSX.utils.sheet_to_json(sheet, {
-      header: 1,
-      defval: "",
-      raw: false
-    });
-
-    let importedList = [];
-    let currentSection = "";
-
-    function clean(value) {
-      return String(value ?? "")
-        .replace(/\u00a0/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-
-    function addSection(name) {
-
-      let section = importedList.find(
-        entry => entry.section === name
-      );
-
-      if (!section) {
-        section = {
-          section: name,
-          items: []
-        };
-
-        importedList.push(section);
-      }
-
-      return section;
-    }
-
-    rows.forEach(row => {
-
-      const colA = clean(row[0]);
-      const colB = clean(row[1]);
-      const colC = clean(row[2]);
-
-      // Tabellenüberschriften überspringen
-      if (
-        colB.toLowerCase() === "material" ||
-        colC.toLowerCase() === "standort"
-      ) {
-        return;
-      }
-
-      // Kategorie erkennen
-      if (colA && !colB && !colC) {
-        currentSection = colA;
-        addSection(currentSection);
-        return;
-      }
-
-      // Kategorie und Material in derselben Zeile
-      if (colA && colB && !colC) {
-        currentSection = colA;
-        addSection(currentSection);
-      }
-
-      // Materialposition einlesen
-      if (colB) {
-
-        if (!currentSection) {
-          currentSection = "Material";
-        }
-
-        addSection(currentSection).items.push([
-          colB,
-          colC
-        ]);
-      }
-
-    });
-
-    importedList = importedList.filter(
-      section => section.items.length > 0
-    );
-
-    const totalItems = importedList.reduce(
-      (sum, section) => sum + section.items.length,
-      0
-    );
-
-    if (totalItems === 0) {
-      throw new Error(
-        "Keine Materialpositionen gefunden. Bitte prüfe die Spalten A (Kategorie), B (Material) und C (Standort)."
-      );
-    }
-
-    const summary =
-      "Gefunden: " + importedList.length + " Kategorien und " +
-      totalItems + " Materialpositionen.\n\n" +
-      "Datei: " + file.name + "\n\n" +
-      "Soll die bisherige Materialliste durch diese Liste ersetzt werden?";
-
-    if (!confirm(summary)) {
-      status.textContent =
-        "Import abgebrochen. Die bisherige Liste bleibt erhalten.";
-      return;
-    }
-
-    // Neue Liste zuerst speichern
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(importedList)
-    );
-
-    // Erst nach erfolgreichem Speichern übernehmen
-    checklistData = importedList;
-
-    status.textContent =
-      "Erfolgreich importiert: " +
-      importedList.length +
-      " Kategorien und " +
-      totalItems +
-      " Materialpositionen. Die Liste wurde dauerhaft gespeichert.";
-
-    alert("Die neue Materialliste wurde erfolgreich übernommen!");
-
-  } catch (error) {
-
-    console.error("Excel-Importfehler:", error);
-
-    status.textContent =
-      "Import fehlgeschlagen: " + error.message;
-
-    alert(
-      "Die Excel-Datei konnte nicht übernommen werden.\n\n" +
-      error.message +
-      "\n\nDie bisherige Materialliste bleibt erhalten."
-    );
-
-  } finally {
-
-    event.target.value = "";
-
-  }
-}
-
-// --------------------------------------------------
-// KONTROLLE STARTEN
+// MITARBEITER UND FAHRZEUG
 // --------------------------------------------------
 
 let employee = "";
 let vehicle = "";
+
+// --------------------------------------------------
+// KONTROLLE STARTEN
+// --------------------------------------------------
 
 function startChecklist() {
 
@@ -580,6 +417,7 @@ function startChecklist() {
   }
 
   document.getElementById("start").classList.add("hidden");
+
   document.getElementById("checklist").classList.remove("hidden");
 
   document.getElementById("info").textContent =
@@ -592,15 +430,19 @@ function startChecklist() {
   checklistData.forEach((section, s) => {
 
     const heading = document.createElement("h2");
+
     heading.textContent = section.section;
+
     container.appendChild(heading);
 
     section.items.forEach((item, i) => {
 
       const div = document.createElement("div");
+
       div.className = "item";
 
       const name = document.createElement("div");
+
       name.className = "item-name";
       name.textContent = item[0];
 
@@ -609,18 +451,22 @@ function startChecklist() {
       if (item[1]) {
 
         const location = document.createElement("div");
+
         location.className = "location";
         location.textContent = "Standort: " + item[1];
 
         div.appendChild(location);
+
       }
 
       const statuses = document.createElement("div");
+
       statuses.className = "status";
 
       ["Vorhanden", "Fehlt", "Defekt"].forEach(status => {
 
         const label = document.createElement("label");
+
         const radio = document.createElement("input");
 
         radio.type = "radio";
@@ -637,6 +483,7 @@ function startChecklist() {
       });
 
       div.appendChild(statuses);
+
       container.appendChild(div);
 
     });
@@ -644,6 +491,7 @@ function startChecklist() {
   });
 
   updateCounter();
+
 }
 
 // --------------------------------------------------
@@ -656,7 +504,10 @@ function getStatus(s, i) {
     'input[name="status_' + s + '_' + i + '"]:checked'
   );
 
-  return selected ? selected.value : "Nicht kontrolliert";
+  return selected
+    ? selected.value
+    : "Nicht kontrolliert";
+
 }
 
 // --------------------------------------------------
@@ -684,6 +535,7 @@ function updateCounter() {
 
   document.getElementById("counter").textContent =
     completed + " von " + total + " Positionen kontrolliert";
+
 }
 
 // --------------------------------------------------
@@ -693,11 +545,17 @@ function updateCounter() {
 async function sendChecklist() {
 
   if (!window.jspdf) {
-    alert("Die PDF-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen.");
+
+    alert(
+      "Die PDF-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen."
+    );
+
     return;
+
   }
 
   const { jsPDF } = window.jspdf;
+
   const pdf = new jsPDF();
 
   let y = 20;
@@ -705,6 +563,7 @@ async function sendChecklist() {
   function writeLine(text, size = 10, indent = 15) {
 
     pdf.setFont("helvetica", "normal");
+
     pdf.setFontSize(size);
 
     const lines = pdf.splitTextToSize(
@@ -715,36 +574,51 @@ async function sendChecklist() {
     lines.forEach(line => {
 
       if (y > 280) {
+
         pdf.addPage();
+
         y = 20;
+
       }
 
       pdf.text(line, indent, y);
+
       y += size >= 14 ? 9 : 6;
 
     });
 
   }
 
+  // Titel
   pdf.setFont("helvetica", "bold");
+
   writeLine("MATERIALKONTROLLE", 18);
 
   y += 3;
 
+  // Angaben
   writeLine("Fahrzeug: " + vehicle);
   writeLine("Mitarbeiter: " + employee);
-  writeLine("Datum: " + new Date().toLocaleDateString("de-CH"));
+
+  writeLine(
+    "Datum: " + new Date().toLocaleDateString("de-CH")
+  );
 
   y += 5;
 
+  // Materialliste
   checklistData.forEach((section, s) => {
 
     if (y > 265) {
+
       pdf.addPage();
+
       y = 20;
+
     }
 
     pdf.setFont("helvetica", "bold");
+
     writeLine(section.section, 13);
 
     pdf.setFont("helvetica", "normal");
@@ -758,7 +632,13 @@ async function sendChecklist() {
       );
 
       if (item[1]) {
-        writeLine("Standort: " + item[1], 9, 23);
+
+        writeLine(
+          "Standort: " + item[1],
+          9,
+          23
+        );
+
       }
 
     });
@@ -767,27 +647,39 @@ async function sendChecklist() {
 
   });
 
+  // Bemerkungen
   y += 2;
 
   pdf.setFont("helvetica", "bold");
+
   writeLine("Bemerkungen", 12);
 
   pdf.setFont("helvetica", "normal");
 
-  const remarks = document.getElementById("remarks").value.trim();
+  const remarks =
+    document.getElementById("remarks").value.trim();
 
-  writeLine(remarks || "Keine Bemerkungen", 10, 15);
+  writeLine(
+    remarks || "Keine Bemerkungen",
+    10,
+    15
+  );
 
+  // PDF-Datei erstellen
   const blob = pdf.output("blob");
 
   const filename =
-    "Materialkontrolle_" + vehicle.replace(" ", "") + ".pdf";
+    "Materialkontrolle_" +
+    vehicle.replace(" ", "") +
+    ".pdf";
 
   const file = new File([blob], filename, {
     type: "application/pdf"
   });
 
-  const subject = "Materialkontrolle – " + vehicle;
+  // E-Mail vorbereiten
+  const subject =
+    "Materialkontrolle – " + vehicle;
 
   const message =
     "Guten Tag\n\n" +
@@ -796,6 +688,7 @@ async function sendChecklist() {
     "Fahrzeug: " + vehicle + "\n\n" +
     "Freundliche Grüsse";
 
+  // iPhone Teilen-Funktion
   if (
     navigator.share &&
     navigator.canShare &&
@@ -805,9 +698,15 @@ async function sendChecklist() {
     try {
 
       await navigator.share({
+
         title: subject,
-        text: "Bitte an " + recipient + " senden.\n\n" + message,
+
+        text:
+          "Bitte an " + recipient + " senden.\n\n" +
+          message,
+
         files: [file]
+
       });
 
     } catch (error) {
@@ -857,9 +756,12 @@ function downloadPDF(blob, filename) {
   document.body.appendChild(link);
 
   link.click();
+
   link.remove();
 
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 2000);
 
 }
 
@@ -874,11 +776,14 @@ function resetChecklist() {
       "Möchtest du die Kontrolle beenden und eine neue starten?"
     )
   ) {
+
     location.reload();
+
   }
 
 }
 
 </script>
+
 </body>
 </html>
