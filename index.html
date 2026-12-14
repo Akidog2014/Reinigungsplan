@@ -3,960 +3,738 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b5e">
-<title>Materialkontrolle Fahrzeuge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#17365d">
+<title>Fahrzeugkontrolle</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <style>
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  padding: 14px;
-  background: #eef2f5;
-  color: #202a34;
-  font-family: Arial, sans-serif;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 15px;
+    background: #f1f3f5;
+    color: #222;
 }
 
 .container {
-  max-width: 760px;
-  margin: auto;
-  padding: 20px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px #00000012;
+    max-width: 800px;
+    margin: auto;
 }
 
 h1 {
-  font-size: 24px;
-  margin-top: 0;
+    text-align: center;
+    color: #17365d;
+    margin-bottom: 20px;
 }
 
 h2 {
-  font-size: 18px;
-  color: #173b5e;
-  margin: 28px 0 10px;
-  border-bottom: 2px solid #dce5ed;
-  padding-bottom: 7px;
+    color: #17365d;
+    font-size: 19px;
+    margin-top: 25px;
 }
 
-label.field {
-  display: block;
-  font-weight: bold;
-  margin: 18px 0 6px;
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
 }
 
 select,
-textarea,
-input {
-  width: 100%;
-  padding: 13px;
-  font-size: 16px;
-  border: 1px solid #bbc6d0;
-  border-radius: 7px;
-  background: white;
-}
-
-.item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid #e5e9ed;
-}
-
-.item-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.item-name {
-  font-weight: bold;
-  line-height: 1.4;
-}
-
-.location {
-  color: #596775;
-  font-size: 13px;
-  margin-top: 4px;
-}
-
-.status {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  flex-shrink: 0;
-  min-width: 112px;
-}
-
-.status label {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 0;
-  border: 0;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.status input {
-  width: 17px;
-  height: 17px;
-  margin: 0;
-  flex-shrink: 0;
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+    font-size: 16px;
+    background: white;
 }
 
 button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 18px;
-  border: 0;
-  border-radius: 8px;
-  background: #1769aa;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #17365d;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-button.secondary {
-  background: #596775;
+button:disabled {
+    background: #999;
+}
+
+.secondary {
+    background: #666;
+}
+
+.start-box,
+.checklist-box {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.08);
 }
 
 .hidden {
-  display: none;
+    display: none;
 }
 
-.notice {
-  padding: 12px;
-  background: #edf4fa;
-  border-radius: 8px;
-  font-size: 14px;
-  line-height: 1.5;
-  margin: 15px 0;
+.info {
+    background: #e8eef5;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+    line-height: 1.5;
 }
 
-.counter {
-  color: #596775;
-  font-size: 14px;
-  margin-top: 12px;
+.progress {
+    font-weight: bold;
+    margin: 15px 0;
+    color: #17365d;
 }
 
-/* Darstellung auf schmalen iPhone-Bildschirmen */
+.category {
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+}
+
+.category-title {
+    background: #17365d;
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    align-items: center;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-name {
+    font-weight: bold;
+    line-height: 1.35;
+}
+
+.item-location {
+    font-size: 13px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.status {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 105px;
+    font-size: 13px;
+}
+
+.status label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.status input {
+    margin: 0;
+    width: 17px;
+    height: 17px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
 
 @media (max-width: 380px) {
-  body {
-    padding: 7px;
-  }
+    body {
+        padding: 8px;
+    }
 
-  .container {
-    padding: 12px;
-  }
+    .item {
+        padding: 9px 6px;
+        gap: 5px;
+    }
 
-  .item {
-    gap: 7px;
-  }
+    .status {
+        min-width: 94px;
+        font-size: 12px;
+    }
 
-  .status {
-    min-width: 105px;
-  }
+    .item-name {
+        font-size: 14px;
+    }
 
-  .status label {
-    font-size: 12px;
-  }
-
-  .item-name {
-    font-size: 14px;
-  }
-
-  .location {
-    font-size: 12px;
-  }
+    .item-location {
+        font-size: 12px;
+    }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-<h1>Materialkontrolle</h1>
+<h1>Fahrzeugkontrolle</h1>
 
-<div id="start">
+<div id="startScreen" class="start-box">
+    <h2>Kontrolle starten</h2>
 
-  <label class="field" for="employee">Mitarbeiter</label>
+    <label for="employee">Mitarbeiter</label>
+    <select id="employee">
+        <option value="">Bitte auswählen</option>
+        <option value="Wüest Marco">Wüest Marco</option>
+        <option value="Kneubühler Flavio">Kneubühler Flavio</option>
+    </select>
 
-  <select id="employee">
-    <option value="">Bitte auswählen</option>
-    <option>Wüest Marco</option>
-    <option>Kneubühler Flavio</option>
-  </select>
+    <label for="vehicle">Fahrzeug</label>
+    <select id="vehicle">
+        <option value="">Bitte auswählen</option>
+        <option value="Pil 231">Pil 231</option>
+        <option value="Pil 264">Pil 264</option>
+        <option value="Pil 298">Pil 298</option>
+    </select>
 
-  <label class="field" for="vehicle">Fahrzeug</label>
-
-  <select id="vehicle">
-    <option value="">Bitte auswählen</option>
-    <option>Pil 231</option>
-    <option>Pil 264</option>
-    <option>Pil 298</option>
-  </select>
-
-  <button onclick="startChecklist()">
-    Kontrolle starten
-  </button>
-
+    <button onclick="startChecklist()">Kontrolle starten</button>
 </div>
 
-<div id="checklist" class="hidden">
+<div id="checklistScreen" class="hidden">
 
-  <div class="notice" id="info"></div>
+    <div class="checklist-box">
+        <div class="info">
+            <div><strong>Mitarbeiter:</strong> <span id="displayEmployee"></span></div>
+            <div><strong>Fahrzeug:</strong> <span id="displayVehicle"></span></div>
+            <div><strong>Kontrolle gestartet:</strong> <span id="displayTimestamp"></span></div>
+        </div>
 
-  <div id="items"></div>
+        <div class="progress" id="progress">0 von 64 Positionen kontrolliert</div>
+    </div>
 
-  <div class="counter" id="counter"></div>
+    <div id="checklist"></div>
 
-  <label class="field" for="remarks">
-    Bemerkungen
-  </label>
+    <div class="checklist-box" style="margin-top:20px;">
+        <h2>Bemerkungen</h2>
+        <textarea id="remarks" placeholder="Allfällige Bemerkungen eintragen ..."></textarea>
 
-  <textarea
-    id="remarks"
-    rows="4"
-    placeholder="Hier kannst du zusätzliche Bemerkungen eintragen..."
-  ></textarea>
-
-  <button onclick="sendChecklist()">
-    PDF erstellen und E-Mail vorbereiten
-  </button>
-
-  <button class="secondary" onclick="resetChecklist()">
-    Neue Kontrolle
-  </button>
+        <button onclick="sendChecklist()">Kontrolle abschliessen und PDF erstellen</button>
+        <button class="secondary" onclick="resetChecklist()">Kontrolle abbrechen</button>
+    </div>
 
 </div>
-
 </div>
 
 <script>
-
-// --------------------------------------------------
-// E-MAIL-EMPFÄNGER
-// --------------------------------------------------
-
 const recipient = "wueest.marc@bluewin.ch";
 
-// --------------------------------------------------
-// MATERIALLISTE
-// --------------------------------------------------
-
-const checklistData = [
-
+const material = [
 {
-  section: "1. Waffen",
-  items: [
-    [
-      "2x MP mit zwei Magazinen",
-      "hinter der Rückenlehne, Rückbank"
+    category: "Waffen",
+    items: [
+        ["2x MP mit zwei Magazinen", "Hinter der Rückenlehne, Rückbank"]
     ]
-  ]
 },
-
 {
-  section: "2. Signalisationsmaterial",
-  items: [
-    [
-      "6x Triopan (4x Unfall/Polizei / 2x Geschwindigkeit 60/80)",
-      ""
-    ],
-    [
-      "4x Blinklampen",
-      "rechts der Hundebox, am Trenngitter"
-    ],
-    [
-      "4x Verkehrsleitkegel",
-      "kopfüber in der entsprechenden Halterung"
-    ],
-    [
-      '1x Rolle Trassierband "Polizei"',
-      "Im Fach oberhalb der Nagelgurten"
+    category: "Signalisationsmaterial",
+    items: [
+        ["6x Triopan (4x Unfall/Polizei / 2x Geschwindigkeit 60/80)", ""],
+        ["4x Blinklampen", "Rechts der Hundebox, am Trenngitter"],
+        ["4x Verkehrsleitkegel", "Kopfüber in der entsprechenden Halterung"],
+        ['1x Rolle Trassierband "Polizei"', "Im Fach oberhalb der Nagelgurten"]
     ]
-  ]
 },
-
 {
-  section: "3. Unfallmaterial",
-  items: [
-    ["1x Messrad", "bei C-Säule rechts"],
-    ["1x Doppelmeter", "Schubladenstock"],
-    ["1x Unfallkreide weiss", "Schubladenstock"],
-    ["1x Spraydosen (1x weiss)", "zwischen Blinklampen"],
-    ["1x Oelbinder", "links neben dem Schubladenstock"],
-    [
-      "1x Wasserwaage",
-      "hinter der Rückenlehne, Rückbank, Beifahrerseite"
-    ],
-    ["1x Mikrospurenset", "Schubladenstock"]
-  ]
-},
-
-{
-  section: "4. Erste Hilfe",
-  items: [
-    ["1x SOS Box", "hinter Schubladenstock"],
-    [
-      "Ambubeutel inkl. Taschenbeatmungsmaske",
-      "zwischen Blinklampen"
+    category: "Unfallmaterial",
+    items: [
+        ["1x Messrad", "Bei C-Säule rechts"],
+        ["1x Doppelmeter", "Schubladenstock"],
+        ["1x Unfallkreide weiss", "Schubladenstock"],
+        ["1x Spraydosen (1x weiss)", "Zwischen Blinklampen"],
+        ["1x Oelbinder", "Links neben dem Schubladenstock"],
+        ["1x Wasserwaage", "Hinter der Rückenlehne, Rückbank, Beifahrerseite"],
+        ["1x Mikrospurenset", "Schubladenstock"]
     ]
-  ]
 },
-
 {
-  section: "5. Schutzausrüstung",
-  items: [
-    [
-      "EMTG Material",
-      "in Hundebox (Funktion Taschenlampen prüfen)"
+    category: "Erste Hilfe",
+    items: [
+        ["1x SOS Box", "Hinter Schubladenstock"],
+        ["Ambubeutel inkl. Taschenbeatmungsmaske", "Zwischen Blinklampen"]
     ]
-  ]
 },
-
 {
-  section: "6. Ausrückungstasche",
-  items: [
-    [
-      'Unterlagen "Intervention im häuslichen Bereich"',
-      "Schubladenstock"
-    ],
-    [
-      'Unterlagen "Antrags- und Offizialformular"',
-      "Schubladenstock"
-    ],
-    ['Unterlagen "AgP" Formular', "Schubladenstock"],
-    ['Unterlagen "AgT" Formular', "Schubladenstock"],
-    ["Mikrospurenblatt", "Schubladenstock"],
-    [
-      'Polizeiliche Einvernahme "Beschuldigte Person"',
-      "Schubladenstock"
-    ],
-    [
-      'Polizeiliche Einvernahme "Auskunftsperson"',
-      "Schubladenstock"
-    ],
-    [
-      'Polizeiliche Einvernahme "Jugendliche"',
-      "Schubladenstock"
-    ],
-    ["Abklärung finanzielle Verhältnisse", "Schubladenstock"],
-    ["Beiblatt mündliche Rechtsbelehrung", "Schubladenstock"],
-    ["EUP", "Handschuhfach"],
-    ["DNA Kontaktzonen", "Schubladenstock"],
-    ["Elco Safe", "Schubladenstock"],
-    ["Fehlalarme", "Schubladenstock"]
-  ]
-},
-
-{
-  section: "7. Fotomaterial",
-  items: [
-    [
-      "1x Fotoapparat mit Akku",
-      "vor dem Schubladenstock (Akkustand prüfen)"
-    ],
-    ["1x Stativ", "auf der Hundebox"]
-  ]
-},
-
-{
-  section: "8. Einsatzunterlagen",
-  items: [
-    [
-      "1x Ordner blau Kartenmaterial",
-      "Rückenlehne Fahrerseite"
+    category: "Schutzausrüstung",
+    items: [
+        ["EMTG Material", "In Hundebox (Funktion Taschenlampen prüfen)"]
     ]
-  ]
 },
-
 {
-  section: "9. Sonstiges Material",
-  items: [
-    ["1x Fernglas", "Rückenlehne Beifahrer"],
-    ["1x Feuerlöscher", "links neben dem Schubladenstock"],
-    ["1x Abschleppseil", "Fach oberhalb Nagelgurten"],
-    ["1x Überbrückungskabel", "Fach oberhalb Nagelgurten"],
-    ["1x Kiste Nagelgurte", ""],
-    ["1x Besen", "auf Hundebox"],
-    [
-      "1x Hundechip Lesegerät inkl. Ersatzbatterie",
-      "Schubladenstock"
-    ],
-    ["1x EDOS 99 (Strahlenmessgerät)", "aufgehängt Gitter"],
-    ["1x Atemluftmessgerät", "Handschuhfach"],
-    ["1x Paar Fussfesseln", "Fach Türe Beifahrer"],
-    ["4x DrugWipe Test", "Schubladenstock"],
-    ["2x Wasserflaschen UWE", "zwischen Blinkelampen"],
-    [
-      "1x Schreibbrett",
-      "zwischen Beifahrersitz und Mittelkonsole"
-    ],
-    ["1x Sitzüberzüge Spurenschutz", "Schubladenstock"],
-    ["2x Leuchtkegel für Stablampen", "Mittelkonsole hinten"],
-    ["1x Schüfeli", "C-Säule rechts"],
-    ["1x Profilmessgerät", "Schubladenstock"],
-    ["1x Rolle Abfallsäcke", "Fach oberhalb Nagelgurten"],
-    [
-      "1x Tasche mit Wolldecke",
-      "hinter der Rückenlehne des Hinterbanks, links"
-    ],
-    ["Röhrchen zu Atemluftgerät", "Mittelkonsole hinten"],
-    [
-      "1x Pack Gummihandschuhe",
-      "im Minigripp, welches in den Verkehrsleitkegeln ist"
-    ],
-    ["Effektentaschen", "rechts des Schubladenstockes"],
-    ["Couvert", "rechts des Schubladenstockes"],
-    ["1x Löschdecke", "Mittelkonsole hinten"],
-    ["1x Rollmeter", "rechts unten bei D-Säule"],
-    ["Desinfektionsflaschen", "Fahrer- und Beifahrertüre"],
-    ["Handschuhe für Hochvoltfahrzeuge", "Rückenlehne Beifahrer"],
-    ["Pfefferspray gross", "Mittelkonsole hinten"],
-    ["Pocket Mask", "Handschuhfach"]
-  ]
+    category: "Ausrückungstasche",
+    items: [
+        ['Unterlagen "Intervention im häuslichen Bereich"', "Schubladenstock"],
+        ['Unterlagen "Antrags- und Offizialformular"', "Schubladenstock"],
+        ['Unterlagen "AgP" Formular', "Schubladenstock"],
+        ['Unterlagen "AgT" Formular', "Schubladenstock"],
+        ["Mikrospurenblatt", "Schubladenstock"],
+        ['Polizeiliche Einvernahme "Beschuldigte Person"', "Schubladenstock"],
+        ['Polizeiliche Einvernahme "Auskunftsperson"', "Schubladenstock"],
+        ['Polizeiliche Einvernahme "Jugendliche"', "Schubladenstock"],
+        ["Abklärung finanzielle Verhältnisse", "Schubladenstock"],
+        ["Beiblatt mündliche Rechtsbelehrung", "Schubladenstock"],
+        ["EUP", "Handschuhfach"],
+        ["DNA Kontaktzonen", "Schubladenstock"],
+        ["Elco Safe", "Schubladenstock"],
+        ["Fehlalarme", "Schubladenstock"]
+    ]
 },
-
 {
-  section: "10. Reinigung",
-  items: [
-    ["Aussenreinigung", ""],
-    ["Innenreinigung", ""],
-    ["Fenster gereinigt", ""]
-  ]
+    category: "Fotomaterial",
+    items: [
+        ["1x Fotoapparat mit Akku", "Vor dem Schubladenstock (Akkustand prüfen)"],
+        ["1x Stativ", "Auf der Hundebox"]
+    ]
+},
+{
+    category: "Einsatzunterlagen",
+    items: [
+        ["1x Ordner blau Kartenmaterial", "Rückenlehne Fahrerseite"]
+    ]
+},
+{
+    category: "Sonstiges Material",
+    items: [
+        ["1x Fernglas", "Rückenlehne Beifahrer"],
+        ["1x Feuerlöscher", "Links neben dem Schubladenstock"],
+        ["1x Abschleppseil", "Fach oberhalb Nagelgurten"],
+        ["1x Überbrückungskabel", "Fach oberhalb Nagelgurten"],
+        ["1x Kiste Nagelgurte", ""],
+        ["1x Besen", "Auf Hundebox"],
+        ["1x Hundechip Lesegerät inkl. Ersatzbatterie", "Schubladenstock"],
+        ["1x EDOS 99 (Strahlenmessgerät)", "Aufgehängt Gitter"],
+        ["1x Atemluftmessgerät", "Handschuhfach"],
+        ["1x Paar Fussfesseln", "Fach Türe Beifahrer"],
+        ["4x DrugWipe Test", "Schubladenstock"],
+        ["2x Wasserflaschen UWE", "Zwischen Blinkelampen"],
+        ["1x Schreibbrett", "Zwischen Beifahrersitz und Mittelkonsole"],
+        ["1x Sitzüberzüge Spurenschutz", "Schubladenstock"],
+        ["2x Leuchtkegel für Stablampen", "Mittelkonsole hinten"],
+        ["1x Schüfeli", "C-Säule rechts"],
+        ["1x Profilmessgerät", "Schubladenstock"],
+        ["1x Rolle Abfallsäcke", "Fach oberhalb Nagelgurten"],
+        ["1x Tasche mit Wolldecke", "Hinter der Rückenlehne des Hinterbanks, links"],
+        ["Röhrchen zu Atemluftgerät", "Mittelkonsole hinten"],
+        ["1x Pack Gummihandschuhe", "Im Minigripp, welches in den Verkehrsleitkegeln ist"],
+        ["Effektentaschen", "Rechts des Schubladenstockes"],
+        ["Couvert", "Rechts des Schubladenstockes"],
+        ["1x Löschdecke", "Mittelkonsole hinten"],
+        ["1x Rollmeter", "Rechts unten bei D-Säule"],
+        ["Desinfektionsflaschen", "Fahrer- und Beifahrertüre"],
+        ["Handschuhe für Hochvoltfahrzeuge", "Rückenlehne Beifahrer"],
+        ["Pfefferspray gross", "Mittelkonsole hinten"],
+        ["Pocket Mask", "Handschuhfach"]
+    ]
+},
+{
+    category: "Reinigung",
+    items: [
+        ["Aussenreinigung", ""],
+        ["Innenreinigung", ""],
+        ["Fenster gereinigt", ""]
+    ]
 }
-
 ];
-
-// --------------------------------------------------
-// MITARBEITER UND FAHRZEUG
-// --------------------------------------------------
 
 let employee = "";
 let vehicle = "";
+let controlStarted = null;
 
-// --------------------------------------------------
-// KONTROLLE STARTEN
-// --------------------------------------------------
+const totalItems = material.reduce((sum, category) => sum + category.items.length, 0);
+
+function formatTimestamp(date) {
+    return new Intl.DateTimeFormat("de-CH", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    }).format(date).replace(",", " –") + " Uhr";
+}
 
 function startChecklist() {
-
-  employee = document.getElementById("employee").value;
-  vehicle = document.getElementById("vehicle").value;
-
-  if (!employee || !vehicle) {
-    alert("Bitte Mitarbeiter und Fahrzeug auswählen.");
-    return;
-  }
-
-  document.getElementById("start").classList.add("hidden");
-
-  document.getElementById("checklist").classList.remove("hidden");
-
-  document.getElementById("info").textContent =
-    "Mitarbeiter: " + employee + " | Fahrzeug: " + vehicle;
-
-  const container = document.getElementById("items");
-
-  container.innerHTML = "";
-
-  checklistData.forEach((section, s) => {
-
-    const heading = document.createElement("h2");
-
-    heading.textContent = section.section;
-
-    container.appendChild(heading);
-
-    section.items.forEach((item, i) => {
-
-      const div = document.createElement("div");
-      div.className = "item";
-
-      // Linke Seite: Materialbezeichnung und Standort
-
-      const info = document.createElement("div");
-      info.className = "item-info";
-
-      const name = document.createElement("div");
-      name.className = "item-name";
-      name.textContent = item[0];
-
-      info.appendChild(name);
-
-      if (item[1]) {
-
-        const location = document.createElement("div");
-        location.className = "location";
-        location.textContent = "Standort: " + item[1];
-
-        info.appendChild(location);
-
-      }
-
-      div.appendChild(info);
-
-      // Rechte Seite: Auswahlmöglichkeiten
-
-      const statuses = document.createElement("div");
-      statuses.className = "status";
-
-      ["Vorhanden", "Fehlt", "Defekt"].forEach(status => {
-
-        const label = document.createElement("label");
-
-        const radio = document.createElement("input");
-
-        radio.type = "radio";
-        radio.name = "status_" + s + "_" + i;
-        radio.value = status;
-
-        radio.addEventListener("change", updateCounter);
-
-        label.appendChild(radio);
-        label.appendChild(document.createTextNode(status));
-
-        statuses.appendChild(label);
-
-      });
-
-      div.appendChild(statuses);
-
-      container.appendChild(div);
-
-    });
-
-  });
-
-  updateCounter();
-
-}
-
-// --------------------------------------------------
-// STATUS ABFRAGEN
-// --------------------------------------------------
-
-function getStatus(s, i) {
-
-  const selected = document.querySelector(
-    'input[name="status_' + s + '_' + i + '"]:checked'
-  );
-
-  return selected
-    ? selected.value
-    : "Nicht kontrolliert";
-
-}
-
-// --------------------------------------------------
-// KONTROLLZÄHLER
-// --------------------------------------------------
-
-function updateCounter() {
-
-  let total = 0;
-  let completed = 0;
-
-  checklistData.forEach((section, s) => {
-
-    section.items.forEach((item, i) => {
-
-      total++;
-
-      if (getStatus(s, i) !== "Nicht kontrolliert") {
-        completed++;
-      }
-
-    });
-
-  });
-
-  document.getElementById("counter").textContent =
-    completed + " von " + total + " Positionen kontrolliert";
-
-}
-
-// --------------------------------------------------
-// PDF ERSTELLEN UND E-MAIL VORBEREITEN
-// --------------------------------------------------
-
-async function sendChecklist() {
-
-  if (!window.jspdf) {
-
-    alert(
-      "Die PDF-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen."
-    );
-
-    return;
-
-  }
-
-  const { jsPDF } = window.jspdf;
-
-  const pdf = new jsPDF();
-
-  let y = 20;
-
-  // Text ins PDF schreiben
-
-  function writeLine(text, size = 10, indent = 15, font = "normal") {
-
-    pdf.setFont("helvetica", font);
-    pdf.setFontSize(size);
-
-    const lines = pdf.splitTextToSize(
-      String(text),
-      180 - indent
-    );
-
-    lines.forEach(line => {
-
-      if (y > 280) {
-
-        pdf.addPage();
-
-        y = 20;
-
-      }
-
-      pdf.text(line, indent, y);
-
-      y += size >= 14 ? 9 : 6;
-
-    });
-
-  }
-
-  // TITEL UND ANGABEN
-
-  writeLine("MATERIALKONTROLLE", 18, 15, "bold");
-
-  y += 3;
-
-  writeLine("Fahrzeug: " + vehicle);
-  writeLine("Mitarbeiter: " + employee);
-
-  writeLine(
-    "Datum: " + new Date().toLocaleDateString("de-CH")
-  );
-
-  y += 5;
-
-  // FEHLENDE UND DEFEKTE MATERIALIEN SAMMELN
-
-  const missingItems = [];
-  const defectiveItems = [];
-
-  // VOLLSTÄNDIGE MATERIALLISTE
-
-  checklistData.forEach((section, s) => {
-
-    if (y > 265) {
-
-      pdf.addPage();
-
-      y = 20;
-
+    employee = document.getElementById("employee").value;
+    vehicle = document.getElementById("vehicle").value;
+
+    if (!employee || !vehicle) {
+        alert("Bitte Mitarbeiter und Fahrzeug auswählen.");
+        return;
     }
 
-    writeLine(section.section, 13, 15, "bold");
+    // Der Zeitstempel wird genau beim Start der Kontrolle erfasst.
+    controlStarted = new Date();
 
-    section.items.forEach((item, i) => {
+    document.getElementById("displayEmployee").textContent = employee;
+    document.getElementById("displayVehicle").textContent = vehicle;
+    document.getElementById("displayTimestamp").textContent =
+        formatTimestamp(controlStarted);
 
-      const status = getStatus(s, i);
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("checklistScreen").classList.remove("hidden");
 
-      writeLine(
-        item[0] + " – " + status,
-        10,
-        18
-      );
+    renderChecklist();
+}
 
-      if (item[1]) {
+function renderChecklist() {
+    const container = document.getElementById("checklist");
+    container.innerHTML = "";
 
-        writeLine(
-          "Standort: " + item[1],
-          9,
-          23
-        );
+    let index = 0;
 
-      }
+    material.forEach((category, categoryIndex) => {
+        const categoryDiv = document.createElement("div");
+        categoryDiv.className = "category";
 
-      if (status === "Fehlt") {
+        const title = document.createElement("div");
+        title.className = "category-title";
+        title.textContent = category.category;
+        categoryDiv.appendChild(title);
 
-        missingItems.push({
-          name: item[0],
-          location: item[1],
-          section: section.section
+        category.items.forEach((item) => {
+            const itemDiv = document.createElement("div");
+            itemDiv.className = "item";
+
+            const info = document.createElement("div");
+            info.className = "item-info";
+
+            const name = document.createElement("div");
+            name.className = "item-name";
+            name.textContent = item[0];
+            info.appendChild(name);
+
+            if (item[1]) {
+                const location = document.createElement("div");
+                location.className = "item-location";
+                location.textContent = item[1];
+                info.appendChild(location);
+            }
+
+            const status = document.createElement("div");
+            status.className = "status";
+
+            const id = "item_" + index;
+
+            [
+                ["vorhanden", "Vorhanden"],
+                ["fehlt", "Fehlt"],
+                ["defekt", "Defekt"]
+            ].forEach(([value, labelText]) => {
+                const label = document.createElement("label");
+                const radio = document.createElement("input");
+
+                radio.type = "radio";
+                radio.name = id;
+                radio.value = value;
+                radio.addEventListener("change", updateProgress);
+
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(labelText));
+                status.appendChild(label);
+            });
+
+            itemDiv.appendChild(info);
+            itemDiv.appendChild(status);
+            categoryDiv.appendChild(itemDiv);
+
+            index++;
         });
 
-      }
+        container.appendChild(categoryDiv);
+    });
 
-      if (status === "Defekt") {
+    updateProgress();
+}
 
-        defectiveItems.push({
-          name: item[0],
-          location: item[1],
-          section: section.section
+function getResults() {
+    const results = [];
+    let index = 0;
+
+    material.forEach(category => {
+        category.items.forEach(item => {
+            const selected = document.querySelector(
+                'input[name="item_' + index + '"]:checked'
+            );
+
+            results.push({
+                category: category.category,
+                name: item[0],
+                location: item[1],
+                status: selected ? selected.value : "nicht kontrolliert"
+            });
+
+            index++;
         });
-
-      }
-
     });
 
-    y += 4;
-
-  });
-
-  // ZUSAMMENFASSUNG AUF NEUER SEITE
-
-  pdf.addPage();
-  y = 20;
-
-  writeLine("ZUSAMMENFASSUNG", 16, 15, "bold");
-
-  y += 5;
-
-  // FEHLENDES MATERIAL
-
-  writeLine(
-    "FEHLENDES MATERIAL (" + missingItems.length + ")",
-    13,
-    15,
-    "bold"
-  );
-
-  if (missingItems.length === 0) {
-
-    writeLine("Keine Einträge.", 10, 18);
-
-  } else {
-
-    missingItems.forEach((item, index) => {
-
-      writeLine(
-        (index + 1) + ". " + item.name,
-        10,
-        18
-      );
-
-      writeLine(
-        "Kategorie: " + item.section,
-        9,
-        23
-      );
-
-      if (item.location) {
-
-        writeLine(
-          "Standort: " + item.location,
-          9,
-          23
-        );
-
-      }
-
-      y += 2;
-
-    });
-
-  }
-
-  // DEFEKTES MATERIAL
-
-  y += 6;
-
-  writeLine(
-    "DEFEKTES MATERIAL (" + defectiveItems.length + ")",
-    13,
-    15,
-    "bold"
-  );
-
-  if (defectiveItems.length === 0) {
-
-    writeLine("Keine Einträge.", 10, 18);
-
-  } else {
-
-    defectiveItems.forEach((item, index) => {
-
-      writeLine(
-        (index + 1) + ". " + item.name,
-        10,
-        18
-      );
-
-      writeLine(
-        "Kategorie: " + item.section,
-        9,
-        23
-      );
-
-      if (item.location) {
-
-        writeLine(
-          "Standort: " + item.location,
-          9,
-          23
-        );
-
-      }
-
-      y += 2;
-
-    });
-
-  }
-
-  // BEMERKUNGEN
-
-  y += 6;
-
-  writeLine("BEMERKUNGEN", 12, 15, "bold");
-
-  const remarks =
-    document.getElementById("remarks").value.trim();
-
-  writeLine(
-    remarks || "Keine Bemerkungen",
-    10,
-    15
-  );
-
-  // PDF-DATEI ERSTELLEN
-
-  const blob = pdf.output("blob");
-
-  const filename =
-    "Materialkontrolle_" +
-    vehicle.replace(" ", "") +
-    ".pdf";
-
-  const file = new File([blob], filename, {
-    type: "application/pdf"
-  });
-
-  // E-MAIL VORBEREITEN
-
-  const subject =
-    "Materialkontrolle – " + vehicle;
-
-  const message =
-    "Guten Tag\n\n" +
-    "Anbei die ausgefüllte Materialkontrolle.\n\n" +
-    "Mitarbeiter: " + employee + "\n" +
-    "Fahrzeug: " + vehicle + "\n\n" +
-    "Freundliche Grüsse";
-
-  // IPHONE TEILEN-FUNKTION
-
-  if (
-    navigator.share &&
-    navigator.canShare &&
-    navigator.canShare({ files: [file] })
-  ) {
-
-    try {
-
-      await navigator.share({
-
-        title: subject,
-
-        text:
-          "Bitte an " + recipient + " senden.\n\n" +
-          message,
-
-        files: [file]
-
-      });
-
-    } catch (error) {
-
-      if (error.name !== "AbortError") {
-
-        downloadPDF(blob, filename);
-
-        alert(
-          "Das Teilen hat nicht funktioniert. Das PDF wurde heruntergeladen."
-        );
-
-      }
-
-    }
-
-  } else {
-
-    downloadPDF(blob, filename);
-
-    window.location.href =
-      "mailto:" + recipient +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(message);
-
-    alert(
-      "Das PDF wurde heruntergeladen. Bitte füge es im E-Mail-Programm als Anhang hinzu."
+    return results;
+}
+
+function updateProgress() {
+    const results = getResults();
+    const checked = results.filter(item =>
+        item.status !== "nicht kontrolliert"
+    ).length;
+
+    document.getElementById("progress").textContent =
+        checked + " von " + totalItems + " Positionen kontrolliert";
+}
+
+function sendChecklist() {
+    const results = getResults();
+
+    const unchecked = results.filter(item =>
+        item.status === "nicht kontrolliert"
     );
 
-  }
+    if (unchecked.length > 0) {
+        const proceed = confirm(
+            unchecked.length +
+            " Position(en) wurden noch nicht kontrolliert. Möchtest du trotzdem abschliessen?"
+        );
 
+        if (!proceed) return;
+    }
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("Die PDF-Funktion konnte nicht geladen werden. Bitte Internetverbindung prüfen und erneut versuchen.");
+        return;
+    }
+
+    createPDF(results);
 }
 
-// --------------------------------------------------
-// PDF HERUNTERLADEN
-// --------------------------------------------------
+function createPDF(results) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
 
-function downloadPDF(blob, filename) {
+    let y = 18;
 
-  const url = URL.createObjectURL(blob);
+    function newPage() {
+        doc.addPage();
+        y = 18;
+    }
 
-  const link = document.createElement("a");
+    function writeLine(text, fontSize = 10, fontStyle = "normal", indent = 0) {
+        doc.setFont("helvetica", fontStyle);
+        doc.setFontSize(fontSize);
 
-  link.href = url;
-  link.download = filename;
+        const lines = doc.splitTextToSize(String(text), 180 - indent);
 
-  document.body.appendChild(link);
+        lines.forEach(line => {
+            if (y > 280) newPage();
 
-  link.click();
+            doc.text(line, 15 + indent, y);
+            y += fontSize * 0.48 + 2;
+        });
+    }
 
-  link.remove();
+    // Titel und Kontrolldaten
+    writeLine("FAHRZEUGKONTROLLE", 18, "bold");
+    y += 3;
 
-  setTimeout(() => {
-    URL.revokeObjectURL(url);
-  }, 2000);
+    writeLine("Fahrzeug: " + vehicle, 11, "bold");
+    writeLine("Mitarbeiter: " + employee, 11);
+    writeLine("Kontrolle gestartet: " + formatTimestamp(controlStarted), 11, "bold");
 
+    y += 5;
+    doc.setDrawColor(150);
+    doc.line(15, y, 195, y);
+    y += 8;
+
+    // Vollständige Materialliste
+    let resultIndex = 0;
+
+    material.forEach(category => {
+        if (y > 265) newPage();
+
+        writeLine(category.category, 13, "bold");
+        y += 1;
+
+        category.items.forEach(item => {
+            const result = results[resultIndex];
+
+            const statusText = {
+                vorhanden: "Vorhanden",
+                fehlt: "FEHLT",
+                defekt: "DEFEKT",
+                "nicht kontrolliert": "Nicht kontrolliert"
+            }[result.status];
+
+            writeLine(item[0] + " – " + statusText, 9, "normal", 3);
+
+            if (item[1]) {
+                writeLine("Standort: " + item[1], 8, "italic", 6);
+            }
+
+            resultIndex++;
+        });
+
+        y += 4;
+    });
+
+    // Zusammenfassung auf eigener Seite
+    newPage();
+
+    writeLine("ZUSAMMENFASSUNG", 16, "bold");
+    y += 5;
+
+    const missing = results.filter(item => item.status === "fehlt");
+    const defective = results.filter(item => item.status === "defekt");
+    const unchecked = results.filter(item => item.status === "nicht kontrolliert");
+
+    writeLine("Fehlendes Material (" + missing.length + ")", 13, "bold");
+    y += 2;
+
+    if (missing.length === 0) {
+        writeLine("Keine Einträge.", 10);
+    } else {
+        missing.forEach(item => {
+            writeLine(item.name + " (" + item.category + ")", 10);
+            if (item.location) writeLine("Standort: " + item.location, 8, "italic", 4);
+        });
+    }
+
+    y += 7;
+    writeLine("Defektes Material (" + defective.length + ")", 13, "bold");
+    y += 2;
+
+    if (defective.length === 0) {
+        writeLine("Keine Einträge.", 10);
+    } else {
+        defective.forEach(item => {
+            writeLine(item.name + " (" + item.category + ")", 10);
+            if (item.location) writeLine("Standort: " + item.location, 8, "italic", 4);
+        });
+    }
+
+    y += 7;
+    writeLine("Nicht kontrollierte Positionen (" + unchecked.length + ")", 13, "bold");
+    y += 2;
+
+    if (unchecked.length === 0) {
+        writeLine("Keine Einträge.", 10);
+    } else {
+        unchecked.forEach(item => {
+            writeLine(item.name + " (" + item.category + ")", 10);
+        });
+    }
+
+    y += 7;
+    writeLine("Bemerkungen", 13, "bold");
+    y += 2;
+
+    const remarks = document.getElementById("remarks").value.trim();
+
+    if (remarks) {
+        writeLine(remarks, 10);
+    } else {
+        writeLine("Keine Bemerkungen.", 10);
+    }
+
+    const safeVehicle = vehicle.replace(/[^a-zA-Z0-9_-]/g, "_");
+    const filename = "Fahrzeugkontrolle_" + safeVehicle + ".pdf";
+    const pdfBlob = doc.output("blob");
+    const pdfFile = new File([pdfBlob], filename, {
+        type: "application/pdf"
+    });
+
+    sharePDF(pdfFile, filename);
 }
 
-// --------------------------------------------------
-// NEUE KONTROLLE
-// --------------------------------------------------
+async function sharePDF(pdfFile, filename) {
+    const subject = "Fahrzeugkontrolle " + vehicle;
+    const body =
+        "Fahrzeugkontrolle abgeschlossen.\n\n" +
+        "Fahrzeug: " + vehicle + "\n" +
+        "Mitarbeiter: " + employee + "\n" +
+        "Kontrolle gestartet: " + formatTimestamp(controlStarted) + "\n\n" +
+        "Empfänger: " + recipient;
+
+    // Auf iPhones wird das PDF über das Teilen-Menü angeboten.
+    if (navigator.canShare && navigator.canShare({ files: [pdfFile] }) &&
+        navigator.share) {
+        try {
+            await navigator.share({
+                files: [pdfFile],
+                title: subject,
+                text: body
+            });
+            return;
+        } catch (error) {
+            if (error.name === "AbortError") return;
+        }
+    }
+
+    // Fallback für Browser ohne Datei-Teilen.
+    const url = URL.createObjectURL(pdfFile);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    const mailto =
+        "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(
+            body + "\n\nBitte das heruntergeladene PDF anhängen."
+        );
+
+    setTimeout(() => {
+        window.location.href = mailto;
+        URL.revokeObjectURL(url);
+    }, 500);
+}
 
 function resetChecklist() {
+    const confirmReset = confirm(
+        "Möchtest du die Kontrolle wirklich abbrechen? Nicht gespeicherte Angaben gehen verloren."
+    );
 
-  if (
-    confirm(
-      "Möchtest du die Kontrolle beenden und eine neue starten?"
-    )
-  ) {
+    if (!confirmReset) return;
 
     location.reload();
-
-  }
-
 }
-
 </script>
-
 </body>
 </html>
