@@ -62,8 +62,17 @@ input {
 }
 
 .item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   padding: 13px 0;
   border-bottom: 1px solid #e5e9ed;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
 }
 
 .item-name {
@@ -73,30 +82,33 @@ input {
 
 .location {
   color: #596775;
-  font-size: 14px;
+  font-size: 13px;
   margin-top: 4px;
 }
 
 .status {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 11px;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+  min-width: 112px;
 }
 
 .status label {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 7px 9px;
-  border: 1px solid #d5dce2;
-  border-radius: 7px;
-  font-size: 14px;
+  padding: 3px 0;
+  border: 0;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .status input {
-  width: auto;
+  width: 17px;
+  height: 17px;
   margin: 0;
+  flex-shrink: 0;
 }
 
 button {
@@ -133,6 +145,38 @@ button.secondary {
   color: #596775;
   font-size: 14px;
   margin-top: 12px;
+}
+
+/* Darstellung auf schmalen iPhone-Bildschirmen */
+
+@media (max-width: 380px) {
+  body {
+    padding: 7px;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  .item {
+    gap: 7px;
+  }
+
+  .status {
+    min-width: 105px;
+  }
+
+  .status label {
+    font-size: 12px;
+  }
+
+  .item-name {
+    font-size: 14px;
+  }
+
+  .location {
+    font-size: 12px;
+  }
 }
 </style>
 </head>
@@ -438,29 +482,34 @@ function startChecklist() {
     section.items.forEach((item, i) => {
 
       const div = document.createElement("div");
-
       div.className = "item";
 
-      const name = document.createElement("div");
+      // Linke Seite: Materialbezeichnung und Standort
 
+      const info = document.createElement("div");
+      info.className = "item-info";
+
+      const name = document.createElement("div");
       name.className = "item-name";
       name.textContent = item[0];
 
-      div.appendChild(name);
+      info.appendChild(name);
 
       if (item[1]) {
 
         const location = document.createElement("div");
-
         location.className = "location";
         location.textContent = "Standort: " + item[1];
 
-        div.appendChild(location);
+        info.appendChild(location);
 
       }
 
-      const statuses = document.createElement("div");
+      div.appendChild(info);
 
+      // Rechte Seite: Auswahlmöglichkeiten
+
+      const statuses = document.createElement("div");
       statuses.className = "status";
 
       ["Vorhanden", "Fehlt", "Defekt"].forEach(status => {
@@ -561,6 +610,7 @@ async function sendChecklist() {
   let y = 20;
 
   // Text ins PDF schreiben
+
   function writeLine(text, size = 10, indent = 15, font = "normal") {
 
     pdf.setFont("helvetica", font);
@@ -589,9 +639,7 @@ async function sendChecklist() {
 
   }
 
-  // ------------------------------------------------
   // TITEL UND ANGABEN
-  // ------------------------------------------------
 
   writeLine("MATERIALKONTROLLE", 18, 15, "bold");
 
@@ -606,16 +654,12 @@ async function sendChecklist() {
 
   y += 5;
 
-  // ------------------------------------------------
   // FEHLENDE UND DEFEKTE MATERIALIEN SAMMELN
-  // ------------------------------------------------
 
   const missingItems = [];
   const defectiveItems = [];
 
-  // ------------------------------------------------
   // VOLLSTÄNDIGE MATERIALLISTE
-  // ------------------------------------------------
 
   checklistData.forEach((section, s) => {
 
@@ -649,7 +693,6 @@ async function sendChecklist() {
 
       }
 
-      // Fehlende Positionen sammeln
       if (status === "Fehlt") {
 
         missingItems.push({
@@ -660,7 +703,6 @@ async function sendChecklist() {
 
       }
 
-      // Defekte Positionen sammeln
       if (status === "Defekt") {
 
         defectiveItems.push({
@@ -677,17 +719,16 @@ async function sendChecklist() {
 
   });
 
-  // ------------------------------------------------
-  // EXTRA-RUBRIK: FEHLENDES MATERIAL
-  // ------------------------------------------------
+  // ZUSAMMENFASSUNG AUF NEUER SEITE
 
   pdf.addPage();
-
   y = 20;
 
   writeLine("ZUSAMMENFASSUNG", 16, 15, "bold");
 
   y += 5;
+
+  // FEHLENDES MATERIAL
 
   writeLine(
     "FEHLENDES MATERIAL (" + missingItems.length + ")",
@@ -732,9 +773,7 @@ async function sendChecklist() {
 
   }
 
-  // ------------------------------------------------
-  // EXTRA-RUBRIK: DEFEKTES MATERIAL
-  // ------------------------------------------------
+  // DEFEKTES MATERIAL
 
   y += 6;
 
@@ -781,9 +820,7 @@ async function sendChecklist() {
 
   }
 
-  // ------------------------------------------------
   // BEMERKUNGEN
-  // ------------------------------------------------
 
   y += 6;
 
@@ -798,9 +835,7 @@ async function sendChecklist() {
     15
   );
 
-  // ------------------------------------------------
   // PDF-DATEI ERSTELLEN
-  // ------------------------------------------------
 
   const blob = pdf.output("blob");
 
@@ -813,9 +848,7 @@ async function sendChecklist() {
     type: "application/pdf"
   });
 
-  // ------------------------------------------------
   // E-MAIL VORBEREITEN
-  // ------------------------------------------------
 
   const subject =
     "Materialkontrolle – " + vehicle;
@@ -827,9 +860,7 @@ async function sendChecklist() {
     "Fahrzeug: " + vehicle + "\n\n" +
     "Freundliche Grüsse";
 
-  // ------------------------------------------------
   // IPHONE TEILEN-FUNKTION
-  // ------------------------------------------------
 
   if (
     navigator.share &&
