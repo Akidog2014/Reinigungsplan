@@ -269,7 +269,6 @@ window.onerror = function(message, source, lineno, colno, error) {
     
 const recipient = "wueest.marc@bluewin.ch";
 
-const material = 
 const material = [
 
 {
@@ -774,30 +773,7 @@ function resetChecklist() {
 
     location.reload();
 }
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const startButton = document.getElementById("startButton");
-
-    startButton.addEventListener("click", function () {
-
-        try {
-            startChecklist();
-
-        } catch (error) {
-
-            alert(
-                "Fehler beim Starten der Fahrzeugkontrolle:\n\n" +
-                error.message
-            );
-
-            console.error(error);
-        }
-
-    });
-
-});
-    
+   
 </script>
 </body>
 </html>
