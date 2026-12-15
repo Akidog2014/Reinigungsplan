@@ -226,7 +226,9 @@ textarea {
         <option value="Pil 298">Pil 298</option>
     </select>
 
-    <button onclick="startChecklist()">Kontrolle starten</button>
+    <button type="button" id="startButton">
+    Kontrolle starten
+    </button>
 </div>
 
 <div id="checklistScreen" class="hidden">
@@ -762,6 +764,30 @@ function resetChecklist() {
 
     location.reload();
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const startButton = document.getElementById("startButton");
+
+    startButton.addEventListener("click", function () {
+
+        try {
+            startChecklist();
+
+        } catch (error) {
+
+            alert(
+                "Fehler beim Starten der Fahrzeugkontrolle:\n\n" +
+                error.message
+            );
+
+            console.error(error);
+        }
+
+    });
+
+});
+    
 </script>
 </body>
 </html>
