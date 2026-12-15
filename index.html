@@ -226,9 +226,10 @@ textarea {
         <option value="Pil 298">Pil 298</option>
     </select>
 
-<button type="button" onclick="alert('JavaScript funktioniert!')">
-    JavaScript testen
+<button type="button" onclick="startChecklist()">
+    Kontrolle starten
 </button>
+    
 </div>
 
 <div id="checklistScreen" class="hidden">
@@ -257,6 +258,15 @@ textarea {
 </div>
 
 <script>
+window.onerror = function(message, source, lineno, colno, error) {
+    alert(
+        "JavaScript-Fehler:\n" +
+        message +
+        "\nZeile: " + lineno
+    );
+    return false;
+};
+    
 const recipient = "wueest.marc@bluewin.ch";
 
 const material = 
