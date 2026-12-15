@@ -209,7 +209,7 @@ textarea {
 <h1>Fahrzeugkontrolle</h1>
 
 <div id="startScreen" class="start-box">
-    <h2>Kontrolle starten 1.8</h2>
+    <h2>Kontrolle starten 1.10</h2>
 
     <label for="employee">Mitarbeiter</label>
     <input
@@ -294,9 +294,9 @@ const material = [
     items: [
         ["1x Wasserwaage"],
         ["1x Besen"],
-        ["4x Verkehrleitkegel"],
-        ["1x Ölbinder"],
-        ["4x Blinklampen"],
+        ["4x Verkehrsleitkegel"],
+        ["1x Ölbinder", "Ölbinder aufgefüllt?"],
+        ["4x Blinklampen", "Lampen funktionstüchtig?"],
         ["1x Messrad"],
         ['1x Rolle Trassierband "Polizei"']
     ]
@@ -305,21 +305,21 @@ const material = [
 {
     category: "oberste Schublade",
     items: [
-        ["2x MP mit zwei Magazinen", "oberste Schublade"],
-        ["1x Werfer 40 mit einem Magazinen", "oberste Schublade"]
+        ["2x MP mit zwei Magazinen", "Funktion der Visierung prüfen"],
+        ["1x Werfer 40 mit einem Magazinen"]
     ]
 },
 
 {
     category: "mittlere Schublade",
     items: [
-        ["Mappe Nr. 1-12"],
-        ["Mappe Nr. 14-24"],
-        ["Mappe Nr. 25-36"],
-        ["Mappe FiaZ/FUD"],
-        ["Mappe Häusliche Gewalt"],
-        ["Mappe HD"],
-        ["Mappe Sexualdelikt"],
+        ["Mappe Nr. 1-12", "Vollständig?"],
+        ["Mappe Nr. 14-24", "Vollständig?"],
+        ["Mappe Nr. 25-36", "Vollständig?"],
+        ["Mappe FiaZ/FUD", "Vollständig?"],
+        ["Mappe Häusliche Gewalt", "Vollständig?"],
+        ["Mappe HD", "Vollständig?"],
+        ["Mappe Sexualdelikt", "Vollständig?"],
         ["Hundematerial"],
         ["Effektentaschen"]
     ]
@@ -481,15 +481,29 @@ function renderChecklist() {
             const name = document.createElement("div");
             name.className = "item-name";
 if (item[0] === "Checkliste für Formularmappen") {
-    const link = document.createElement("a");
-    link.textContent = item[0];
-    link.href = "https://akidog2014.github.io/FormularSenden/";
-    link.target = "_blank";
-    link.style.color = "#17365d";
-    link.style.fontWeight = "bold";
-    link.style.textDecoration = "underline";
+    const button = document.createElement("button");
 
-    name.appendChild(link);
+    button.type = "button";
+    button.textContent = "Checkliste für Formularmappen";
+    button.style.width = "100%";
+    button.style.marginTop = "0";
+    button.style.padding = "12px";
+    button.style.background = "#17365d";
+    button.style.color = "white";
+    button.style.border = "none";
+    button.style.borderRadius = "7px";
+    button.style.fontSize = "15px";
+    button.style.fontWeight = "bold";
+
+    button.addEventListener("click", function() {
+        window.open(
+            "https://akidog2014.github.io/FormularSenden/",
+            "_blank"
+        );
+    });
+
+    name.appendChild(button);
+
 } else {
     name.textContent = item[0];
 }
@@ -503,38 +517,43 @@ info.appendChild(name);
                 info.appendChild(location);
             }
 
-            const status = document.createElement("div");
-            status.className = "status";
+const status = document.createElement("div");
+status.className = "status";
 
-            const id = "item_" + index;
+const isFormularButton =
+    item[0] === "Checkliste für Formularmappen";
 
-const isCleaning = category.category === "Reinigung";
+if (!isFormularButton) {
 
-const options = isCleaning
-    ? [
-        ["ja", "Ja"],
-        ["nein", "Nein"]
-      ]
-    : [
-        ["vorhanden", "Vorhanden"],
-        ["fehlt", "Fehlt"],
-        ["defekt", "Defekt"]
-      ];
+    const id = "item_" + index;
 
-options.forEach(([value, labelText]) => {
-    
-                const label = document.createElement("label");
-                const radio = document.createElement("input");
+    const isCleaning = category.category === "Reinigung";
 
-                radio.type = "radio";
-                radio.name = id;
-                radio.value = value;
-                radio.addEventListener("change", updateProgress);
+    const options = isCleaning
+        ? [
+            ["ja", "Ja"],
+            ["nein", "Nein"]
+          ]
+        : [
+            ["vorhanden", "Vorhanden"],
+            ["fehlt", "Fehlt"],
+            ["defekt", "Defekt"]
+          ];
 
-                label.appendChild(radio);
-                label.appendChild(document.createTextNode(labelText));
-                status.appendChild(label);
-            });
+    options.forEach(([value, labelText]) => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+
+        radio.type = "radio";
+        radio.name = id;
+        radio.value = value;
+        radio.addEventListener("change", updateProgress);
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(labelText));
+        status.appendChild(label);
+    });
+}
 
             itemDiv.appendChild(info);
             itemDiv.appendChild(status);
