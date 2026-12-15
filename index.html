@@ -209,7 +209,7 @@ textarea {
 <h1>Fahrzeugkontrolle</h1>
 
 <div id="startScreen" class="start-box">
-    <h2>Kontrolle starten 1.4</h2>
+    <h2>Kontrolle starten 1.5</h2>
 
     <label for="employee">Mitarbeiter</label>
     <select id="employee">
@@ -566,6 +566,7 @@ function updateProgress() {
         checked + " von " + totalItems + " Positionen kontrolliert";
 }
 
+
 function sendChecklist() {
     const results = getResults();
 
@@ -582,6 +583,9 @@ function sendChecklist() {
         if (!proceed) return;
     }
 
+    // Hinweis direkt beim Abschliessen anzeigen
+    alert("Bitte das Mail an Ulrich Marcel senden.");
+
     if (!window.jspdf || !window.jspdf.jsPDF) {
         alert("Die PDF-Funktion konnte nicht geladen werden. Bitte Internetverbindung prüfen und erneut versuchen.");
         return;
@@ -589,6 +593,7 @@ function sendChecklist() {
 
     createPDF(results);
 }
+
 
 function createPDF(results) {
     const { jsPDF } = window.jspdf;
