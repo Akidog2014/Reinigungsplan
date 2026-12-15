@@ -301,8 +301,14 @@ const material = [
         ["Mappe Sexualdelikt"],
         ["Hundematerial"],
         ["Effektentaschen"],
-      ]
-},      
+    ]
+},
+{
+    category: "Internetlink",
+    items: [
+        ["Formulare und Dokumente"]
+    ]
+},
          
 {
     category: "unterste Schublade",
@@ -441,8 +447,21 @@ function renderChecklist() {
 
             const name = document.createElement("div");
             name.className = "item-name";
-            name.textContent = item[0];
-            info.appendChild(name);
+if (item[0] === "Formulare und Dokumente") {
+    const link = document.createElement("a");
+    link.textContent = item[0];
+    link.href = "https://www.google.ch";
+    link.target = "_blank";
+    link.style.color = "#17365d";
+    link.style.fontWeight = "bold";
+    link.style.textDecoration = "underline";
+
+    name.appendChild(link);
+} else {
+    name.textContent = item[0];
+}
+
+info.appendChild(name);
 
             if (item[1]) {
                 const location = document.createElement("div");
