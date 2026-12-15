@@ -209,7 +209,7 @@ textarea {
 <h1>Fahrzeugkontrolle</h1>
 
 <div id="startScreen" class="start-box">
-    <h2>Kontrolle starten 1.7</h2>
+    <h2>Kontrolle starten 1.8</h2>
 
     <label for="employee">Mitarbeiter</label>
     <input
@@ -345,7 +345,7 @@ const material = [
         ["Atemtestgerät"],
         ["Röhrchen für Atemtestgerät"],
         ["1x Pack Gummihandschuhe"],
-        ["1x Hundechip Lesegerät "graue Box -> inkl. Ersatzbatterie"],
+        ["1x Hundechip Lesegerät", "graue Box -> inkl. Ersatzbatterie"],
         ["1x Profilmessgerät", "graue Box -> inkl. Ersatzbatterie"],
         ["1x Rolle Abfallsäcke"]
     ]
@@ -404,12 +404,12 @@ const material = [
         ["1x Schreibbrett", "Zwischen Beifahrersitz und Mittelkonsole"],
         ["Desinfektionsflaschen", "Fahrer- und Beifahrertüre"]
     ]
-}
+},
 
 {
     category: "Handschuhfach",
     items: [
-        ["1x Schlüsselbund mit diversen Schlüsseln"],
+        ["1x Schlüsselbund mit diversen Schlüsseln"]
     ]
 }
     
@@ -771,8 +771,6 @@ async function sharePDF(pdfFile, filename) {
                 title: subject,
                 text: body
             });
-
-            alert("Bitte das Mail an Ulrich Marcel senden.");
 
             return;
 
