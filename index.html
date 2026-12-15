@@ -258,21 +258,26 @@ textarea {
 const recipient = "wueest.marc@bluewin.ch";
 
 const material = [
+
+{
+    category: "Reinigung",
+    items: [
+        ["Fahrzeug aussen gereinigt"],
+        ["Fahrezug innen gereinigt],
+        ["Fenster innen und aussen gereinigt"]
+    ]
+}
+    
 {
     category: "Fahrzeug hinten, auf dem Einbau",
     items: [
         ["1x Wasserwaage"],
+        ["1x Besen"],
         ["4x Verkehrleitkegel"],
         ["1x Ölbinder"],
         ["4x Blinklampen"],
         ["1x Messrad"],
         ["1x Rolle Trassierband "Polizei""],
-        
-        
-        ["6x Triopan (4x Unfall/Polizei / 2x Geschwindigkeit 60/80)", ""],
-        ["4x Blinklampen"],
-        ["4x Verkehrsleitkegel"],
-        ['1x Rolle Trassierband "Polizei"', "Hinter den Verkehrleitkegel"]
     ]
 },
 
@@ -287,106 +292,89 @@ const material = [
 {
     category: "mittlere Schublade",
     items: [
-        ['Mappe Nr. 1-14'],
-        ['Mappe Nr. 15-24'],
-        ['Mappe Nr. 25-34'],
-        ['Mappe FiaZ/FUD'],
-        ['Mappe Häusliche Gewalt'],
-        ['Mappe HD'],
-        ['Mappe Sexualdelikt'],
-        ['Hundematerial'],
+        ["Mappe Nr. 1-14"],
+        ["Mappe Nr. 15-24"],
+        ["Mappe Nr. 25-34"],
+        ["Mappe FiaZ/FUD"],
+        ["Mappe Häusliche Gewalt"],
+        ["Mappe HD"],
+        ["Mappe Sexualdelikt"],
+        ["Hundematerial"],
+        ["Effektentaschen"],
       ]
 },      
          
 {
     category: "unterste Schublade",
     items: [
-        ['Mikrospurenset'],
-        ['DrugWipe'],
-        ['Kreide'],
-        ['Überbrückungskabel'],
-        ['Abschleppseil'],
-        ['Atemtestgerät'],
-        ['Röhrchen für Atemtestgerät'],
-        ["1x Doppelmeter", "Schubladenstock"],
-        ["1x Unfallkreide weiss", "Schubladenstock"],
-        ["1x Spraydose (1x blau)"],
-      ]
+        ["Überbrückungskabel"],
+        ["Abschleppseil"],
+        ["1x Doppelmeter"],
+        ["1x Unfallkreide weiss", "graue Box"],
+        ["1x Unfallkreide gelb", "graue Box"],
+        ["1x Mikrospurenset", "graue Box"],
+        ["Drug Wipes", "graue Box"],
+        ["Atemtestgerät"],
+        ["Röhrchen für Atemtestgerät"],
+        ["1x Pack Gummihandschuhe],
+        ["1x Hundechip Lesegerät inkl. Ersatzbatterie", "graue Box"],
+        ["1x Profilmessgerät", "graue Box -> inkl. Ersatzbatterie"],
+        ["1x Rolle Abfallsäcke"],
+    ]
 },      
 
 {
-    category: "Erste Hilfe",
+    category: "unter dem Einbau",
     items: [
-        ["1x SOS Box", "Hinter Schubladenstock"],
-        ["Ambubeutel inkl. Taschenbeatmungsmaske", "Zwischen Blinklampen"]
+        ["6x Triopan (4x Unfall/Polizei / 2x Geschwindigkeit 60/80)", ""],
+        ["1x Nagelgurte"]
     ]
 },
 {
-    category: "Schutzausrüstung",
+    category: "hinter dem Rücksitz rechts",
     items: [
-        ["EMTG Material", "In Hundebox (Funktion Taschenlampen prüfen)"]
+        ["1x Feuerlöscher"],
+        ["1x Löschdecke"],
+        ["1x Wurfsack"],
+        ["1x Wolldecke", "in der grauen Box"],
+        ["1x Schüfeli und 1x Beseli", "in der grauen Box"],
+        ["3x UWE-Flaschen", "in der grauen Box"],
+        ["1x ÖT-Set"]
+        ["Handschuhe für Hochvoltfahrzeuge"],
+    ]
+},
+
+{
+    category: "hinter dem Rücksitz links",
+    items: [
+        ["2x EMTG-Weste"],
+        ["2x EMTG-Helm", "Funktion Licht überprüfen"],
+        ["1x Schutzmatte"]
+    ]
+},
+    
+{
+    category: "Beifahrertüre",
+    items: [
+        ["1x Fussfesseln"],
+        ["1x Hundeleine"],
+        ["1x Spuckschutz"]
     ]
 },
 {
-    category: "Ausrückungstasche",
+    category: "Fahrzeugmitte vorne",
     items: [
-    ]
-},
-{
-    category: "Fotomaterial",
-    items: [
-        ["1x Fotoapparat mit Akku", "Vor dem Schubladenstock (Akkustand prüfen)"],
-        ["1x Stativ", "Auf der Hundebox"]
-    ]
-},
-{
-    category: "Einsatzunterlagen",
-    items: [
-        ["1x Ordner blau Kartenmaterial", "Rückenlehne Fahrerseite"]
-    ]
-},
-{
-    category: "Sonstiges Material",
-    items: [
-        ["1x Fernglas", "Rückenlehne Beifahrer"],
-        ["1x Feuerlöscher", "Links neben dem Schubladenstock"],
-        ["1x Abschleppseil", "Fach oberhalb Nagelgurten"],
-        ["1x Überbrückungskabel", "Fach oberhalb Nagelgurten"],
-        ["1x Kiste Nagelgurte", ""],
-        ["1x Besen", "Auf Hundebox"],
-        ["1x Hundechip Lesegerät inkl. Ersatzbatterie", "Schubladenstock"],
+        ["1x Pfefferspray gross", "prüfen ob die Gurtschnalle vorhanden ist"],
+        ["1x Fernglas"],
+        ["2x Leuchtkegel", "am Gitter angebracht"],
+        ["1x AFIS-Gerät", "am Gitter aufgehängt -> bitte prüfen, dass es eingesteckt ist],
         ["1x EDOS 99 (Strahlenmessgerät)", "Aufgehängt Gitter"],
-        ["1x Atemluftmessgerät", "Handschuhfach"],
-        ["1x Paar Fussfesseln", "Fach Türe Beifahrer"],
-        ["4x DrugWipe Test", "Schubladenstock"],
-        ["2x Wasserflaschen UWE", "Zwischen Blinkelampen"],
-        ["1x Schreibbrett", "Zwischen Beifahrersitz und Mittelkonsole"],
-        ["1x Sitzüberzüge Spurenschutz", "Schubladenstock"],
-        ["2x Leuchtkegel für Stablampen", "Mittelkonsole hinten"],
-        ["1x Schüfeli", "C-Säule rechts"],
-        ["1x Profilmessgerät", "Schubladenstock"],
-        ["1x Rolle Abfallsäcke", "Fach oberhalb Nagelgurten"],
-        ["1x Tasche mit Wolldecke", "Hinter der Rückenlehne des Hinterbanks, links"],
-        ["Röhrchen zu Atemluftgerät", "Mittelkonsole hinten"],
-        ["1x Pack Gummihandschuhe", "Im Minigripp, welches in den Verkehrsleitkegeln ist"],
-        ["Effektentaschen", "Rechts des Schubladenstockes"],
-        ["Couvert", "Rechts des Schubladenstockes"],
-        ["1x Löschdecke", "Mittelkonsole hinten"],
-        ["1x Rollmeter", "Rechts unten bei D-Säule"],
+        ["1x Nachtsichtgerät", "in der schwarzen Box -> bitte Akkustand prüfen"],
+        ["1x Schreibbrett", "Zwischen Beifahrersitz und Mittelkonsole"]
         ["Desinfektionsflaschen", "Fahrer- und Beifahrertüre"],
-        ["Handschuhe für Hochvoltfahrzeuge", "Rückenlehne Beifahrer"],
-        ["Pfefferspray gross", "Mittelkonsole hinten"],
-        ["Pocket Mask", "Handschuhfach"]
     ]
 },
-{
-    category: "Reinigung",
-    items: [
-        ["Aussenreinigung", ""],
-        ["Innenreinigung", ""],
-        ["Fenster gereinigt", ""]
-    ]
-}
+
 ];
 
 let employee = "";
