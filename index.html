@@ -238,7 +238,7 @@ textarea {
             <div><strong>Kontrolle gestartet:</strong> <span id="displayTimestamp"></span></div>
         </div>
 
-        <div class="progress" id="progress">0 von 64 Positionen kontrolliert</div>
+        <div class="progress" id="progress">0 von 0 Positionen kontrolliert</div>
     </div>
 
     <div id="checklist"></div>
@@ -257,17 +257,18 @@ textarea {
 <script>
 const recipient = "wueest.marc@bluewin.ch";
 
+const material = 
 const material = [
 
 {
     category: "Reinigung",
     items: [
         ["Fahrzeug aussen gereinigt"],
-        ["Fahrezug innen gereinigt],
+        ["Fahrzeug innen gereinigt"],
         ["Fenster innen und aussen gereinigt"]
     ]
-}
-    
+},
+
 {
     category: "Fahrzeug hinten, auf dem Einbau",
     items: [
@@ -277,11 +278,11 @@ const material = [
         ["1x Ölbinder"],
         ["4x Blinklampen"],
         ["1x Messrad"],
-        ["1x Rolle Trassierband "Polizei""],
+        ['1x Rolle Trassierband "Polizei"']
     ]
 },
 
-    {
+{
     category: "oberste Schublade",
     items: [
         ["2x MP mit zwei Magazinen", "oberste Schublade"],
@@ -300,16 +301,17 @@ const material = [
         ["Mappe HD"],
         ["Mappe Sexualdelikt"],
         ["Hundematerial"],
-        ["Effektentaschen"],
+        ["Effektentaschen"]
     ]
 },
+
 {
     category: "Internetlink",
     items: [
         ["Formulare und Dokumente"]
     ]
 },
-         
+
 {
     category: "unterste Schublade",
     items: [
@@ -322,20 +324,21 @@ const material = [
         ["Drug Wipes", "graue Box"],
         ["Atemtestgerät"],
         ["Röhrchen für Atemtestgerät"],
-        ["1x Pack Gummihandschuhe],
+        ["1x Pack Gummihandschuhe"],
         ["1x Hundechip Lesegerät inkl. Ersatzbatterie", "graue Box"],
         ["1x Profilmessgerät", "graue Box -> inkl. Ersatzbatterie"],
-        ["1x Rolle Abfallsäcke"],
+        ["1x Rolle Abfallsäcke"]
     ]
-},      
+},
 
 {
     category: "unter dem Einbau",
     items: [
-        ["6x Triopan (4x Unfall/Polizei / 2x Geschwindigkeit 60/80)", ""],
+        ["6x Triopan (4x Unfall/Polizei / 2x Geschwindigkeit 60/80)"],
         ["1x Nagelgurte"]
     ]
 },
+
 {
     category: "hinter dem Rücksitz rechts",
     items: [
@@ -345,8 +348,8 @@ const material = [
         ["1x Wolldecke", "in der grauen Box"],
         ["1x Schüfeli und 1x Beseli", "in der grauen Box"],
         ["3x UWE-Flaschen", "in der grauen Box"],
-        ["1x ÖT-Set"]
-        ["Handschuhe für Hochvoltfahrzeuge"],
+        ["1x ÖT-Set"],
+        ["Handschuhe für Hochvoltfahrzeuge"]
     ]
 },
 
@@ -358,7 +361,7 @@ const material = [
         ["1x Schutzmatte"]
     ]
 },
-    
+
 {
     category: "Beifahrertüre",
     items: [
@@ -367,21 +370,23 @@ const material = [
         ["1x Spuckschutz"]
     ]
 },
+
 {
     category: "Fahrzeugmitte vorne",
     items: [
         ["1x Pfefferspray gross", "prüfen ob die Gurtschnalle vorhanden ist"],
         ["1x Fernglas"],
         ["2x Leuchtkegel", "am Gitter angebracht"],
-        ["1x AFIS-Gerät", "am Gitter aufgehängt -> bitte prüfen, dass es eingesteckt ist],
+        ["1x AFIS-Gerät", "am Gitter aufgehängt -> bitte prüfen, dass es eingesteckt ist"],
         ["1x EDOS 99 (Strahlenmessgerät)", "Aufgehängt Gitter"],
         ["1x Nachtsichtgerät", "in der schwarzen Box -> bitte Akkustand prüfen"],
-        ["1x Schreibbrett", "Zwischen Beifahrersitz und Mittelkonsole"]
-        ["Desinfektionsflaschen", "Fahrer- und Beifahrertüre"],
+        ["1x Schreibbrett", "Zwischen Beifahrersitz und Mittelkonsole"],
+        ["Desinfektionsflaschen", "Fahrer- und Beifahrertüre"]
     ]
-},
+}
 
 ];
+
 
 let employee = "";
 let vehicle = "";
