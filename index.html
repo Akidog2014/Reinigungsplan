@@ -209,7 +209,7 @@ textarea {
 <h1>Fahrzeugkontrolle</h1>
 
 <div id="startScreen" class="start-box">
-    <h2>Kontrolle starten 1.1</h2>
+    <h2>Kontrolle starten 1.2</h2>
 
     <label for="employee">Mitarbeiter</label>
     <select id="employee">
@@ -730,33 +730,40 @@ function createPDF(results) {
 
 async function sharePDF(pdfFile, filename) {
     const subject = "Fahrzeugkontrolle " + vehicle;
+
     const body =
-        "Fahrzeugkontrolle abgeschlossen.\n\n" +
+        "Guten Tag\n\n" +
+        "Die Fahrzeugkontrolle wurde abgeschlossen.\n\n" +
         "Fahrzeug: " + vehicle + "\n" +
         "Mitarbeiter: " + employee + "\n" +
-        "Kontrolle gestartet: " + formatTimestamp(controlStarted) + "\n\n" +
-        "Empfänger: " + recipient;
+        "Kontrolle gestartet: " + formatTimestamp(controlStarted) +
+        "\n\nFreundliche Grüsse";
 
-    // Auf iPhones wird das PDF über das Teilen-Menü angeboten.
-    if (navigator.canShare && navigator.canShare({ files: [pdfFile] }) &&
-        navigator.share) {
+    // PDF über das Teilen-Menü direkt an das E-Mail-Programm übergeben
+    if (navigator.share && navigator.canShare &&
+        navigator.canShare({ files: [pdfFile] })) {
+
         try {
             await navigator.share({
                 files: [pdfFile],
                 title: subject,
                 text: body
             });
+
             return;
+
         } catch (error) {
             if (error.name === "AbortError") return;
         }
     }
 
-    // Fallback für Browser ohne Datei-Teilen.
+    // Fallback für Browser ohne Datei-Teilen
     const url = URL.createObjectURL(pdfFile);
+
     const link = document.createElement("a");
     link.href = url;
     link.download = filename;
+
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -768,11 +775,13 @@ async function sharePDF(pdfFile, filename) {
             body + "\n\nBitte das heruntergeladene PDF anhängen."
         );
 
+    window.location.href = mailto;
+
     setTimeout(() => {
-        window.location.href = mailto;
         URL.revokeObjectURL(url);
-    }, 500);
+    }, 60000);
 }
+
 
 function resetChecklist() {
     const confirmReset = confirm(
