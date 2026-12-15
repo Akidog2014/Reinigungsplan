@@ -209,7 +209,7 @@ textarea {
 <h1>Fahrzeugkontrolle</h1>
 
 <div id="startScreen" class="start-box">
-    <h2>Kontrolle starten 1</h2>
+    <h2>Kontrolle starten 1.1</h2>
 
     <label for="employee">Mitarbeiter</label>
     <select id="employee">
@@ -304,9 +304,9 @@ const material = [
 {
     category: "mittlere Schublade",
     items: [
-        ["Mappe Nr. 1-14"],
-        ["Mappe Nr. 15-24"],
-        ["Mappe Nr. 25-34"],
+        ["Mappe Nr. 1-12"],
+        ["Mappe Nr. 14-24"],
+        ["Mappe Nr. 25-36"],
         ["Mappe FiaZ/FUD"],
         ["Mappe Häusliche Gewalt"],
         ["Mappe HD"],
@@ -491,11 +491,21 @@ info.appendChild(name);
 
             const id = "item_" + index;
 
-            [
-                ["vorhanden", "Vorhanden"],
-                ["fehlt", "Fehlt"],
-                ["defekt", "Defekt"]
-            ].forEach(([value, labelText]) => {
+const isCleaning = category.category === "Reinigung";
+
+const options = isCleaning
+    ? [
+        ["ja", "Ja"],
+        ["nein", "Nein"]
+      ]
+    : [
+        ["vorhanden", "Vorhanden"],
+        ["fehlt", "Fehlt"],
+        ["defekt", "Defekt"]
+      ];
+
+options.forEach(([value, labelText]) => {
+    
                 const label = document.createElement("label");
                 const radio = document.createElement("input");
 
