@@ -212,11 +212,20 @@ textarea {
     <h2>Kontrolle starten 1.7</h2>
 
     <label for="employee">Mitarbeiter</label>
-    <select id="employee">
-        <option value="">Bitte auswählen</option>
-        <option value="Wüest Marco">Wüest Marco</option>
-        <option value="Kneubühler Flavio">Kneubühler Flavio</option>
-    </select>
+    <input
+    type="text"
+    id="employee"
+    placeholder="Vorname und Nachname eingeben"
+    autocomplete="name"
+    style="
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #bbb;
+        border-radius: 7px;
+        font-size: 16px;
+        background: white;
+    "
+>
 
     <label for="vehicle">Fahrzeug</label>
     <select id="vehicle">
