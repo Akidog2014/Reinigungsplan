@@ -529,9 +529,17 @@ if (!isFormularButton) {
 
 const isCleaning = category.category === "Reinigung";
 
-const isMappe1 = item[0] === "Mappe Nr. 1-12";
+const isMappe = [
+    "Mappe Nr. 1-12",
+    "Mappe Nr. 14-24",
+    "Mappe Nr. 25-36",
+    "Mappe FiaZ/FUD",
+    "Mappe Häusliche Gewalt",
+    "Mappe HD",
+    "Mappe Sexualdelikt"
+].includes(item[0]);
 
-const options = (isCleaning || isMappe1)
+const options = (isCleaning || isMappe)
     ? [
         ["ja", "Ja"],
         ["nein", "Nein"]
