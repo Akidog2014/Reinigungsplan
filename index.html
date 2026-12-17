@@ -313,13 +313,13 @@ const material = [
 {
     category: "mittlere Schublade",
     items: [
-        ["Mappe Nr. 1-12", "Vollständig?"],
-        ["Mappe Nr. 14-24", "Vollständig?"],
-        ["Mappe Nr. 25-36", "Vollständig?"],
-        ["Mappe FiaZ/FUD", "Vollständig?"],
-        ["Mappe Häusliche Gewalt", "Vollständig?"],
-        ["Mappe HD", "Vollständig?"],
-        ["Mappe Sexualdelikt", "Vollständig?"],
+        ["Mappe Nr. 1-12", "Formulare auf Vollständigkeit geprüft?"],
+        ["Mappe Nr. 14-24", "Formulare auf Vollständigkeit geprüft?"],
+        ["Mappe Nr. 25-36", "Formulare auf Vollständigkeit geprüft?"],
+        ["Mappe FiaZ/FUD", "Formulare auf Vollständigkeit geprüft?"],
+        ["Mappe Häusliche Gewalt", "Formulare auf Vollständigkeit geprüft?"],
+        ["Mappe HD", "Formulare auf Vollständigkeit geprüft?"],
+        ["Mappe Sexualdelikt", "Formulare auf Vollständigkeit geprüft?"],
         ["Hundematerial"],
         ["Effektentaschen"]
     ]
@@ -365,7 +365,7 @@ const material = [
         ["1x Feuerlöscher"],
         ["1x Löschdecke"],
         ["1x Wurfsack"],
-        ["Handschuhe für Hochvoltfahrzeuge"],
+        ["1x Handschuhe für Hochvoltfahrzeuge"],
         ["1x Wolldecke", "in der grauen Box"],
         ["1x Schüfeli und 1x Beseli", "in der grauen Box"],
         ["3x UWE-Flaschen", "in der grauen Box"],
@@ -527,18 +527,20 @@ if (!isFormularButton) {
 
     const id = "item_" + index;
 
-    const isCleaning = category.category === "Reinigung";
+const isCleaning = category.category === "Reinigung";
 
-    const options = isCleaning
-        ? [
-            ["ja", "Ja"],
-            ["nein", "Nein"]
-          ]
-        : [
-            ["vorhanden", "Vorhanden"],
-            ["fehlt", "Fehlt"],
-            ["defekt", "Defekt"]
-          ];
+const isMappe1 = item[0] === "Mappe Nr. 1-12";
+
+const options = (isCleaning || isMappe1)
+    ? [
+        ["ja", "Ja"],
+        ["nein", "Nein"]
+      ]
+    : [
+        ["vorhanden", "Vorhanden"],
+        ["fehlt", "Fehlt"],
+        ["defekt", "Defekt"]
+      ];
 
     options.forEach(([value, labelText]) => {
         const label = document.createElement("label");
@@ -681,12 +683,14 @@ function createPDF(results) {
         category.items.forEach(item => {
             const result = results[resultIndex];
 
-            const statusText = {
-                vorhanden: "Vorhanden",
-                fehlt: "FEHLT",
-                defekt: "DEFEKT",
-                "nicht kontrolliert": "Nicht kontrolliert"
-            }[result.status];
+const statusText = {
+    vorhanden: "Vorhanden",
+    fehlt: "FEHLT",
+    defekt: "DEFEKT",
+    ja: "Ja",
+    nein: "Nein",
+    "nicht kontrolliert": "Nicht kontrolliert"
+}[result.status];
 
             writeLine(item[0] + " – " + statusText, 9, "normal", 3);
 
