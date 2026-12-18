@@ -420,8 +420,13 @@ let employee = "";
 let vehicle = "";
 let controlStarted = null;
 
-const totalItems = material.reduce((sum, category) => sum + category.items.length, 0);
+const totalItems = material.reduce((sum, category) => {
+    return sum + category.items.filter(item =>
+        item[0] !== "Checkliste für Formularmappen"
+    ).length;
+}, 0);
 
+    
 function formatTimestamp(date) {
     return new Intl.DateTimeFormat("de-CH", {
         day: "2-digit",
@@ -569,7 +574,9 @@ const options = (isCleaning || isMappe)
             itemDiv.appendChild(status);
             categoryDiv.appendChild(itemDiv);
 
-            index++;
+            if (!isFormularButton) {
+    index++;
+}
         });
 
         container.appendChild(categoryDiv);
@@ -584,6 +591,12 @@ function getResults() {
 
     material.forEach(category => {
         category.items.forEach(item => {
+
+            // Formularmappen-Button vollständig überspringen
+            if (item[0] === "Checkliste für Formularmappen") {
+                return;
+            }
+
             const selected = document.querySelector(
                 'input[name="item_' + index + '"]:checked'
             );
@@ -680,37 +693,45 @@ function createPDF(results) {
     y += 8;
 
     // Vollständige Materialliste
-    let resultIndex = 0;
+let resultIndex = 0;
 
-    material.forEach(category => {
-        if (y > 265) newPage();
+material.forEach(category => {
 
-        writeLine(category.category, 13, "bold");
-        y += 1;
+    // Kategorie überspringen, falls sie keine normalen Positionen enthält
+    const filteredItems = category.items.filter(item =>
+        item[0] !== "Checkliste für Formularmappen"
+    );
 
-        category.items.forEach(item => {
-            const result = results[resultIndex];
+    if (filteredItems.length === 0) return;
 
-const statusText = {
-    vorhanden: "Vorhanden",
-    fehlt: "FEHLT",
-    defekt: "DEFEKT",
-    ja: "Ja",
-    nein: "Nein",
-    "nicht kontrolliert": "Nicht kontrolliert"
-}[result.status];
+    if (y > 265) newPage();
 
-            writeLine(item[0] + " – " + statusText, 9, "normal", 3);
+    writeLine(category.category, 13, "bold");
+    y += 1;
 
-            if (item[1]) {
-                writeLine("Standort: " + item[1], 8, "italic", 6);
-            }
+    filteredItems.forEach(item => {
+        const result = results[resultIndex];
 
-            resultIndex++;
-        });
+        const statusText = {
+            vorhanden: "Vorhanden",
+            fehlt: "FEHLT",
+            defekt: "DEFEKT",
+            ja: "Ja",
+            nein: "Nein",
+            "nicht kontrolliert": "Nicht kontrolliert"
+        }[result.status];
 
-        y += 4;
+        writeLine(item[0] + " – " + statusText, 9, "normal", 3);
+
+        if (item[1]) {
+            writeLine("Standort: " + item[1], 8, "italic", 6);
+        }
+
+        resultIndex++;
     });
+
+    y += 4;
+});
 
     // Zusammenfassung auf eigener Seite
     newPage();
